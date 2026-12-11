@@ -4,10 +4,10 @@
 **Time:** 40 minutes
 
 ## 1. Publish your game first
-Saving needs a published place. **File > Publish to Roblox**, name your game, and keep it **private** for now.
+Saving needs a published place. **File > Publish**, fill in a name, genre and description, then click **Save**. Leave it unreleased for now (only you can open it).
 
 ## 2. Allow saving in Studio
-**Home > Game Settings > Security** and turn on **Enable Studio Access to API Services**. Without this, saves fail while testing in Studio.
+**File > Experience Settings > Security**, turn on **Enable Studio Access to API Services**, and click **Save**. Without this, saves fail while testing in Studio.
 
 ## 3. Add the leaderboard + saving script
 1. In Explorer, hover over **ServerScriptService**, click **+**, add a **Script**.
@@ -45,7 +45,7 @@ Ctrl+D the coin and scatter them across stages, with the best ones in risky spot
 - [ ] Coins survive stopping and restarting Play
 
 ## Stuck?
-- *"Studio access to API Services" error in Output:* turn it on in Game Settings > Security, and publish the game.
+- *"Studio access to API Services" error in Output:* publish the game, then turn it on in File > Experience Settings > Security.
 - *Coins don't increase:* the script must be a **Script** inside the coin, and the leaderstats script must be in ServerScriptService.
 - *Saves sometimes fail:* Roblox limits how often you can save. The script saves on leave, which is safe. Don't save inside fast loops.
 - *Data seems stuck at an old value:* change `"PlayerData_v1"` to `"PlayerData_v2"` to start fresh while testing.

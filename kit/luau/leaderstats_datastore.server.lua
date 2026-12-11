@@ -1,6 +1,6 @@
 -- Put in ServerScriptService.
 -- Creates a "Coins" leaderboard stat and saves/loads it per player.
--- Enable: Game Settings > Security > "Enable Studio Access to API Services" to test saving in Studio.
+-- To test saving in Studio: publish the game, then File > Experience Settings > Security > enable "Enable Studio Access to API Services".
 
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")

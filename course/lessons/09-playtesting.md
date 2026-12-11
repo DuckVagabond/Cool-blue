@@ -7,10 +7,13 @@
 Most Roblox players are on phones and tablets. A game that only works on your PC will lose players fast.
 
 ## 1. Test inside Studio
-**Test tab:**
-- **Play / Play Here / Run:** the three ways to start.
-- **Device:** emulate phones, tablets, and consoles to check UI size and touch controls.
-- **Clients and Servers:** simulate multiple players on one server.
+Use the dropdown next to the **Play** button:
+- **Test (F5):** starts the game with your avatar at a SpawnLocation.
+- **Test Here:** starts with your avatar at the camera position.
+- **Run (F8):** runs the game without your avatar.
+- **Server & Clients:** a server plus 1–2 extra test players (choose how many, then press Play or F7).
+
+And **Device Simulator** (a toolbar above the 3D viewport; beta, enable via File > Beta Features > New Device Simulator, then restart Studio) previews phones, desktop, console and VR on your own screen.
 
 ## 2. The playtest checklist
 Go through each item and fix what fails.
@@ -54,5 +57,5 @@ Don't try to fix everything. List all the problems, then fix the **3 that most p
 - [ ] At least 3 real people played, and you've written down their feedback
 
 ## Stuck?
-- *Device emulator looks blank:* open the Test tab and select a device; if still blank, restart Studio.
+- *No Device Simulator toolbar:* enable it in File > Beta Features, restart Studio, and open a place.
 - *Players say it's too hard:* shrink gaps, widen platforms and add more checkpoints.

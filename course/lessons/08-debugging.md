@@ -38,7 +38,7 @@ If the first print never shows, the event isn't firing. If the second prints `ni
 Click in the gray margin left of a line number in the script editor. A red dot appears. In Play mode, the game **pauses** on that line, and you can inspect variable values in the **Watch** window (View tab). Press **Continue** to resume.
 
 ## 6. Test as multiple players
-**Test** tab > **Clients and Servers** lets you start a server with 2+ players. Many bugs (like saving, leaderboards and shared state) only show up with more than one player.
+In the dropdown next to the Play button, choose **Server & Clients**, pick 1–2 clients, and press Play (or F7) to start a server with extra players. Many bugs (like saving, leaderboards and shared state) only show up with more than one player.
 
 ## 7. Exercise: fix this buggy script
 Put in a Part. It should turn the part red when touched, but doesn't work:

@@ -29,12 +29,11 @@ Go to the **View** tab and make sure these are turned on:
 - **F**: focus the camera on the selected object
 
 ## 5. Test your game
-- **Play** (F5): spawns your character like a real player.
-- **Run** (F8): runs the game with no character, good for testing scripts.
+- Use the dropdown next to the **Play** button. **Test** (F5) spawns your character like a real player; **Test Here** spawns it at the camera; **Run** (F8) runs the game with no character, good for testing scripts. Then press the **Play** button.
 - Press **Stop** to return to editing. Changes made while playing are *not* kept.
 
 ## 6. Save
-**File > Save to Roblox** (or Save to File). You'll publish properly in Lesson 6/10.
+**File > Publish** saves your game to your Roblox account (only you can open it at first). You'll learn more about publishing in Lessons 6 and 10.
 
 ## Checkpoint ✅
 - [ ] Studio is installed and you're signed in

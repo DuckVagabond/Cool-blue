@@ -71,7 +71,7 @@ Prompts to try:
 - Prompt #12 in the library: make UI scale on phones.
 
 ## 5. Check on a phone view
-Go to the **Test** tab and use the **Device** emulator to see how your UI looks on a phone screen. Text that's cut off or buttons that are too small need Scale-based sizes.
+Use **Device Simulator**, a toolbar above the 3D viewport with buttons for Phone, Desktop, Console and Headset. It's in beta: if you don't see it, open **File > Beta Features**, enable **New Device Simulator**, and restart Studio. Pick a phone to see how your UI looks on a small screen. Text that's cut off or buttons that are too small need Scale-based sizes.
 
 ## Checkpoint ✅
 - [ ] A coin counter that updates live
