@@ -4,7 +4,7 @@
 - [ ] Create a Gumroad or Lemon Squeezy product "Brickprompt Starter Kit", $29. Upload a ZIP of `kit/` + `course/`. Both act as merchant of record for tax.
 - [ ] Paste the product link into `index.html` (replace `#BUY_LINK`, 2 places).
 - [ ] Host the page free: GitHub Pages / Netlify / Cloudflare Pages.
-- [ ] Expand prompts.md to 40 prompts. Record or write at least lessons 1–6 (rest marked "coming this week", included in lifetime updates).
+- [ ] Expand prompts.md to 40 prompts. Lessons 1–11 are written; play through them once in Studio to check the menus and steps, and fix anything that's changed.
 - [ ] Create a free Discord server: #start-here, #show-your-game, #help. Buyers get invite in the receipt/download page.
 - [ ] Make a 30–60s screen recording: prompt → script → working in Studio. This is your best ad.
 

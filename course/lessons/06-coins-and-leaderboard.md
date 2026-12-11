@@ -51,4 +51,4 @@ Ctrl+D the coin and scatter them across stages, with the best ones in risky spot
 - *Data seems stuck at an old value:* change `"PlayerData_v1"` to `"PlayerData_v2"` to start fresh while testing.
 
 ## What's next
-Lessons 7–11 (UI, debugging, playtesting, publishing, next steps) — coming this week and included for all buyers.
+Lesson 7: a coin counter and welcome screen. Then debugging, playtesting, publishing and next steps (Lessons 8–11).
