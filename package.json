@@ -1,0 +1,13 @@
+{
+  "name": "cool-blue",
+  "version": "1.0.0",
+  "description": "Cool Blue — a playtest exchange for Roblox creators. Review maps, earn XP, level up.",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "MOCK_ROBLOX=1 node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
