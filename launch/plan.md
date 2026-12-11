@@ -20,7 +20,7 @@ Paid (optional, small): $10–20/day on TikTok or Meta ads to the demo video, ta
 
 ## Offer tricks that help sale #1
 - Launch price "first 20 buyers $19", then $29.
-- 14-day refund promise (already on the page).
+- 7-day, stuck-on-a-step refund promise (already on the page).
 - Free lead magnet: 5 free prompts + the kill brick script in exchange for an email.
 
 ## Honesty rules
