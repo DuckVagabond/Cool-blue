@@ -1,7 +1,7 @@
 {
-  "name": "cool-blue",
+  "name": "mapmates",
   "version": "1.0.0",
-  "description": "Cool Blue — a playtest exchange for Roblox creators. Review maps, earn XP, level up.",
+  "description": "MapMates — a playtest exchange for Roblox creators. Review maps, earn XP, level up.",
   "private": true,
   "main": "server.js",
   "engines": { "node": ">=22.13" },

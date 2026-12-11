@@ -9,7 +9,7 @@ const { open } = require('./db');
 const env = process.env;
 const cfg = {
   port: Number(env.PORT || 3000),
-  dbFile: env.DB_FILE || path.join(__dirname, 'data', 'coolblue.db'),
+  dbFile: env.DB_FILE || path.join(__dirname, 'data', 'mapmates.db'),
   mock: env.MOCK_ROBLOX === '1',               // dev mode: no Roblox calls, no payments
   admins: (env.ADMIN_USERS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean),
   paymentLink: env.STRIPE_PAYMENT_LINK || '',  // Stripe Payment Link URL
@@ -96,7 +96,7 @@ const roblox = {
 
 // ---------- auth ----------
 function userFromReq(req) {
-  const tok = parseCookies(req).cb_session;
+  const tok = parseCookies(req).mm_session;
   if (!tok) return null;
   const u = db.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?').get(tok);
   return u && !u.banned ? u : null;
@@ -134,7 +134,7 @@ route('POST', '/api/login/start', async ({ body, ip }) => {
   let u;
   try { u = await roblox.lookupUser(name); } catch { bad('Could not reach Roblox right now. Try again in a minute.', 502); }
   if (!u) bad('No Roblox user with that name.', 404);
-  const code = 'coolblue-' + crypto.randomBytes(4).toString('hex');
+  const code = 'mapmates-' + crypto.randomBytes(4).toString('hex');
   db.prepare('INSERT OR REPLACE INTO pending_logins (roblox_id, username, code, expires_at) VALUES (?,?,?,?)').run(u.id, u.name, code, now() + 15 * 60_000);
   return { code, username: u.name, skipCheck: cfg.mock };
 });
@@ -163,14 +163,14 @@ route('POST', '/api/login/verify', async ({ body, ip, res }) => {
   if (u.banned) bad('This account is banned.', 403);
   const token = crypto.randomBytes(24).toString('hex');
   db.prepare('INSERT INTO sessions (token, user_id, created_at) VALUES (?,?,?)').run(token, u.id, now());
-  res.setHeader('Set-Cookie', `cb_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${60 * 60 * 24 * 60}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
+  res.setHeader('Set-Cookie', `mm_session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${60 * 60 * 24 * 60}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
   return { ok: true };
 });
 
 route('POST', '/api/logout', async ({ req, res }) => {
-  const tok = parseCookies(req).cb_session;
+  const tok = parseCookies(req).mm_session;
   if (tok) db.prepare('DELETE FROM sessions WHERE token = ?').run(tok);
-  res.setHeader('Set-Cookie', 'cb_session=; HttpOnly; Path=/; Max-Age=0');
+  res.setHeader('Set-Cookie', 'mm_session=; HttpOnly; Path=/; Max-Age=0');
   return { ok: true };
 });
 
@@ -412,6 +412,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(cfg.port, () => console.log(`Cool Blue running on http://localhost:${cfg.port}${cfg.mock ? '  (MOCK mode)' : ''}`));
+  server.listen(cfg.port, () => console.log(`MapMates running on http://localhost:${cfg.port}${cfg.mock ? '  (MOCK mode)' : ''}`));
 }
 module.exports = { server, cfg, db };

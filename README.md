@@ -1,4 +1,4 @@
-# 🧊 Cool Blue
+# 🗺️ MapMates
 
 A playtest exchange for Roblox creators. Members play each other's games, leave real feedback, earn XP / credits / streaks, and spend credits to boost their own game. Free to join; **Pro** (one-time payment) unlocks unlimited reviews and more game slots.
 
@@ -17,7 +17,7 @@ npm test
 | Variable | What |
 |---|---|
 | `NODE_ENV` | `production` (enables Secure cookies, needs HTTPS) |
-| `DB_FILE` | path on the persistent disk, e.g. `/data/coolblue.db` |
+| `DB_FILE` | path on the persistent disk, e.g. `/data/mapmates.db` |
 | `ADMIN_USERS` | your Roblox username (comma-separate for more) → unlocks `/#/admin` |
 | `STRIPE_PAYMENT_LINK` | Stripe Payment Link URL for the Pro product |
 | `STRIPE_WEBHOOK_SECRET` | signing secret of a Stripe webhook pointing to `https://YOURSITE/api/stripe-webhook` for `checkout.session.completed` |

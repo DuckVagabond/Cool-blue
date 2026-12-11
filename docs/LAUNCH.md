@@ -9,13 +9,13 @@
 - Later, once there are 200+ active members, test a monthly option.
 
 ## Stripe setup (about 10 minutes)
-1. Create a Stripe account → Product catalog → add product "Cool Blue Pro", $2.99 one-time.
+1. Create a Stripe account → Product catalog → add product "MapMates Pro", $2.99 one-time.
 2. Payment Links → create a link for it → copy the URL into `STRIPE_PAYMENT_LINK`.
 3. Developers → Webhooks → add endpoint `https://YOURSITE/api/stripe-webhook`, event `checkout.session.completed` → copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
 4. Test with Stripe test mode first.
 
 ## Discord setup
-1. Discord → "+" → Create My Own → For a club or community. Name: **Cool Blue**.
+1. Discord → "+" → Create My Own → For a club or community. Name: **MapMates**.
 2. Channels: `#welcome-rules`, `#announcements`, `#show-your-game`, `#need-feedback`, `#feedback-given`, `#general`, `#bug-reports`.
 3. Roles: `Founder` (you), `Pro`, `Member`. Turn on Community in Server Settings and set a verification level of "Medium".
 4. Rules to post: be honest but kind; no fake reviews; no begging for follows; no alt accounts; no links to scam sites.
@@ -30,9 +30,9 @@
 5. Post weekly: "Top reviewers this week" screenshot of the leaderboard.
 
 ## X post drafts
-- "I'm building a free playtest exchange for Roblox creators. You play someone's game for 3 minutes, leave honest feedback, earn XP. Then others do the same for yours. Looking for my first 20 testers 🧊 [link]"
-- "Roblox devs: how many people have actually *played* your game and told you what they think? Cool Blue fixes that. Free to join. [link]"
-- "Day 1 of building Cool Blue in public: 0 users. Day 7: ? Follow along."
+- "I'm building a free playtest exchange for Roblox creators. You play someone's game for 3 minutes, leave honest feedback, earn XP. Then others do the same for yours. Looking for my first 20 testers 🗺️ [link]"
+- "Roblox devs: how many people have actually *played* your game and told you what they think? MapMates fixes that. Free to join. [link]"
+- "Day 1 of building MapMates in public: 0 users. Day 7: ? Follow along."
 
 ## Important
 Always keep the focus on real playtesting and feedback. Do not market it as follow-for-follow or visit-farming; Roblox's rules prohibit artificial engagement, and the site is designed around real play. Re-read the Roblox Terms of Use and Community Standards before launch.

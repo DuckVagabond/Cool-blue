@@ -19,7 +19,7 @@ const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 function nav() {
   const h = location.hash || '#/';
   const tab = (href, label) => `<a class="tab ${h === href ? 'on' : ''}" href="${href}">${label}</a>`;
-  $('#top').innerHTML = `<div class="nav"><a class="logo" href="#/">🧊 Cool Blue</a>` + (me ? `
+  $('#top').innerHTML = `<div class="nav"><a class="logo" href="#/">🗺️ MapMates</a>` + (me ? `
     ${tab('#/discover', 'Play & Review')}${tab('#/mine', 'My Games')}${tab('#/leaderboard', 'Leaderboard')}${tab('#/me', 'Profile')}
     <span class="pill">Lv ${me.level}</span><span class="pill gold">🪙 ${me.credits}</span><span class="pill">🔥 ${me.streak}</span>` : `<a class="btn sm" href="#/login">Log in</a>`) + `</div>`;
 }
@@ -29,7 +29,7 @@ const views = {
     $('#app').innerHTML = `
     <section class="hero">
       <h1>Get real players for your Roblox game.<br>Be a real player for others.</h1>
-      <p>Cool Blue is a playtest exchange. Play other creators' games, leave honest feedback, earn XP and credits, then spend them to get your own game in front of more people.</p>
+      <p>MapMates is a playtest exchange. Play other creators' games, leave honest feedback, earn XP and credits, then spend them to get your own game in front of more people.</p>
       <a class="btn" href="#/${me ? 'discover' : 'login'}">${me ? 'Go play & review' : 'Join with your Roblox name'}</a>
       ${cfg.discord ? `<a class="btn ghost" href="${esc(cfg.discord)}" target="_blank" rel="noopener">Join the Discord</a>` : ''}
     </section>
@@ -117,7 +117,7 @@ const views = {
       <div class="card"><div class="row sp"><b>Level ${me.level}</b><span class="mut">${me.xp} / ${me.nextLevelXp} XP</span></div>
         <div class="bar"><i style="width:${pct}%"></i></div>
         <p class="mut" style="margin-bottom:0">🪙 ${me.credits} credits · 🔥 ${me.streak}-day streak (daily streak = bonus XP, up to 7 days)</p></div>
-      ${me.paid ? `<div class="card"><b>You're a Pro member 🎉</b><p class="mut">Unlimited reviews and up to ${R.paidGames} listed games. Thank you for supporting Cool Blue.</p></div>` : `
+      ${me.paid ? `<div class="card"><b>You're a Pro member 🎉</b><p class="mut">Unlimited reviews and up to ${R.paidGames} listed games. Thank you for supporting MapMates.</p></div>` : `
       <div class="card"><b>Go Pro</b><div class="price">${esc(cfg.price)}</div>
         <ul class="ticks"><li>Unlimited daily reviews (free: ${R.freeDailyReviews}/day)</li><li>List up to ${R.paidGames} games (free: ${R.freeGames})</li><li>Pro badge on the leaderboard</li><li>+5 bonus credits to boost your first game</li></ul>
         <button class="btn gold" id="pay">Upgrade</button></div>`}
