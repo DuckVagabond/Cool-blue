@@ -1,0 +1,6 @@
+models/
+*.wav
+scenes/
+still_*.png
+__pycache__/
+*.mp4

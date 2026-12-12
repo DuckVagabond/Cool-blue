@@ -1,0 +1,67 @@
+[
+ {
+  "id": "cage",
+  "text": "Your rabbit is not okay in this tiny cage.",
+  "dur": 2.5436666666666667
+ },
+ {
+  "id": "bored",
+  "text": "It looks calm, but it is bored, stiff, and stressed.",
+  "dur": 2.7266666666666666
+ },
+ {
+  "id": "carrots",
+  "text": "And a bowl of carrots is not a diet. Way too much sugar.",
+  "dur": 3.4697916666666666
+ },
+ {
+  "id": "pen",
+  "text": "So give it space. A pen at least two meters long.",
+  "dur": 3.034875
+ },
+ {
+  "id": "hay",
+  "text": "Hay first. Fresh hay, all day, every day.",
+  "dur": 2.598
+ },
+ {
+  "id": "greens",
+  "text": "Then a handful of leafy greens, and a small bowl of pellets.",
+  "dur": 3.6659166666666665
+ },
+ {
+  "id": "water",
+  "text": "Add a heavy water bowl. Rabbits drink a lot.",
+  "dur": 2.6962083333333333
+ },
+ {
+  "id": "hide",
+  "text": "Add a hideout, because rabbits feel safer when they can hide.",
+  "dur": 3.3745833333333333
+ },
+ {
+  "id": "chew",
+  "text": "And something to chew, to keep those teeth worn down.",
+  "dur": 3.099833333333333
+ },
+ {
+  "id": "friend",
+  "text": "Rabbits are social. A bonded friend beats any toy.",
+  "dur": 3.2704583333333335
+ },
+ {
+  "id": "binky",
+  "text": "Weeks later, it hops, twists, and jumps for joy.",
+  "dur": 2.9705416666666666
+ },
+ {
+  "id": "run",
+  "text": "Let it run around every single day.",
+  "dur": 1.9519583333333332
+ },
+ {
+  "id": "end",
+  "text": "A cage is a box. A pen is a home.",
+  "dur": 2.6370833333333334
+ }
+]
