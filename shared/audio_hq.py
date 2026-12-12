@@ -36,7 +36,15 @@ def sfx_sparkle():
 def sfx_grow():
     n = int(1.8 * sr); t = np.arange(n) / sr; f = 260 + 520 * (t / 1.8) ** 1.5
     return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * t / 1.8) ** 2 * 0.22
-BANK = dict(pop=sfx_pop, whoosh=sfx_whoosh, pour=sfx_pour, snip=sfx_snip, ding=sfx_ding, thud=sfx_thud, sparkle=sfx_sparkle, grow=sfx_grow)
+def sfx_coin():
+    out = np.zeros(int(0.5 * sr))
+    for o, f in ((0.0, 1568), (0.07, 2093)):
+        n = int(0.3 * sr); t = np.arange(n) / sr; s0 = int(o * sr); out[s0:s0 + n] += np.sin(2 * np.pi * f * t) * env(n, 0.002, 0.09) * 0.3
+    return out
+def sfx_buzz():
+    n = int(0.45 * sr); t = np.arange(n) / sr; x = signal.sawtooth(2 * np.pi * 95 * t) * 0.5 + signal.square(2 * np.pi * 61 * t) * 0.3
+    return lp(x, 900) * np.minimum(t / 0.01, 1) * np.exp(-t / 0.25) * 0.5
+BANK = dict(coin=sfx_coin, buzz=sfx_buzz, pop=sfx_pop, whoosh=sfx_whoosh, pour=sfx_pour, snip=sfx_snip, ding=sfx_ding, thud=sfx_thud, sparkle=sfx_sparkle, grow=sfx_grow)
 voice = np.zeros(N); fx = np.zeros(N)
 for i, s in enumerate(shots):
     a, r = sf.read(os.path.join(D, f"vo_{i:02d}.wav")); assert r == sr
