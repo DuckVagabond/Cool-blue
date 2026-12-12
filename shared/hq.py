@@ -58,3 +58,30 @@ def caption2(ctx, shot, lt):
             text(ctx, s, 4, 8, 70, (0, 0, 0, 0.3), stroke=(0, 0, 0, 0.3), sw=16, ink=False)
             text(ctx, s, 0, 0, 70, hexc("#ffd23f") if key else (1, 1, 1, 1), stroke=INK, sw=13, ink=False)
             ctx.restore()
+
+def caption3(ctx, shot, lt, y=1390, size=72):
+    """Karaoke captions from real word timings: up to 3 words shown, the spoken word pops in yellow."""
+    ws = shot.get("words")
+    if not ws: return caption2(ctx, shot, lt)
+    off = VO_OFF; t = lt - off
+    cur = None
+    for i, (w, a, b) in enumerate(ws):
+        if a <= t < b + 0.12: cur = i
+    if cur is None: return
+    # chunk: break at punctuation, max 3 words
+    chunks = []; c = []
+    for i, (w, a, b) in enumerate(ws):
+        c.append(i)
+        if len(c) == 3 or w[-1] in ",.!?;:": chunks.append(c); c = []
+    if c: chunks.append(c)
+    ch = next(c for c in chunks if cur in c)
+    ctx.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+    words = [ws[i][0].strip(".,!?;:").lower() for i in ch]; wd = [ctx.text_extents(w)[4] for w in words]; sp = size * 0.28
+    total = sum(wd) + sp * (len(words) - 1); x = W / 2 - total / 2
+    for i, w, wi in zip(ch, words, wd):
+        act = i == cur; k = 1.0
+        if act: k = 1.0 + 0.16 * math.exp(-12 * max(0, t - ws[i][1])) * 2 if t - ws[i][1] < 0.25 else 1.0
+        ctx.save(); ctx.translate(x + wi / 2, y); ctx.scale(k, k)
+        text(ctx, w, 3, 7, size, (0, 0, 0, 0.3), stroke=(0, 0, 0, 0.3), sw=16, ink=False)
+        text(ctx, w, 0, 0, size, hexc("#ffd23f") if act else (1, 1, 1, 1), stroke=INK, sw=13, ink=False)
+        ctx.restore(); x += wi + sp
