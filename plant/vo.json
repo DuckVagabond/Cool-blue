@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "text": "You are killing your plant with love.",
+  "dur": 1.724125
+ },
+ {
+  "id": "yellow",
+  "text": "Yellow leaves, drooping stems, mushy soil. It is drowning.",
+  "dur": 3.628375
+ },
+ {
+  "id": "mistake",
+  "text": "Watering every day is the number one mistake.",
+  "dur": 2.7879583333333335
+ },
+ {
+  "id": "check",
+  "text": "So stop. Push a finger into the soil.",
+  "dur": 2.379166666666667
+ },
+ {
+  "id": "unpot",
+  "text": "Take it out, and cut away any brown, mushy roots.",
+  "dur": 3.0209166666666665
+ },
+ {
+  "id": "pot",
+  "text": "Repot in fresh soil, in a pot with a drainage hole.",
+  "dur": 3.17325
+ },
+ {
+  "id": "trim",
+  "text": "Trim the dead leaves, so energy goes to new growth.",
+  "dur": 3.1285416666666666
+ },
+ {
+  "id": "light",
+  "text": "Give it bright light, but no harsh direct sun.",
+  "dur": 2.5708333333333333
+ },
+ {
+  "id": "water",
+  "text": "Water only when the top three centimeters are dry. Then water until it drains.",
+  "dur": 5.06075
+ },
+ {
+  "id": "weeks",
+  "text": "Weeks later, new leaves, and strong green stems.",
+  "dur": 2.800875
+ },
+ {
+  "id": "lush",
+  "text": "Same plant. Just better habits.",
+  "dur": 1.9208333333333334
+ },
+ {
+  "id": "end",
+  "text": "Less water. More light.",
+  "dur": 1.405125
+ }
+]
