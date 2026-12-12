@@ -1,8 +1,11 @@
 import sys, os
-D = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(D, "..", "shared"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+D = os.path.abspath(os.environ["VIDEO_DIR"])      # folder holding lines.json, vo.json, config.json
 from common import *
 from room import room, TX0, TX1, TY0, TY1
+CFG = json.load(open(os.path.join(D, "config.json")))
+def T(k, default): return CFG.get("text", {}).get(k, default)
 
 PAD, ENDPAD = 0.45, 1.4
 vo = json.load(open(os.path.join(D, "vo.json")))
@@ -61,6 +64,44 @@ def rabbit(ctx, x, y, s, t, flip=False, droop=0.0, chew=0.0, rot=0.0, body="#c4a
     if alpha < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha)
     ctx.restore()
 
+def guinea(ctx, x, y, s, t, flip=False, droop=0.0, chew=0.0, rot=0.0, body="#d9a05b", belly="#f3e2c3", alpha=1.0, squash=1.0, eyes_closed=False):
+    if alpha <= 0: return
+    ctx.save()
+    if alpha < 1: ctx.push_group()
+    ctx.translate(x, y); ctx.rotate(rot); ctx.scale(-s if flip else s, s * squash)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    bc, bl = hexc(body), hexc(belly); dark = tuple(c * 0.8 for c in bc[:3]) + (1,); white = (1, 1, 1, 1)
+    for fx in (-50, 40):
+        ctx.new_path(); ell(ctx, fx, -8, 22, 12); fs(ctx, bl, 4.5)
+    ctx.new_path(); ell(ctx, -5, -52, 104, 52); fs(ctx, bc, 4.5)
+    ctx.save(); ctx.new_path(); ell(ctx, -5, -52, 104, 52); ctx.clip()
+    ctx.new_path(); ell(ctx, -45, -62, 48, 38); ctx.set_source_rgba(*dark); ctx.fill()
+    ctx.new_path(); ell(ctx, 20, -78, 40, 30); ctx.set_source_rgba(*white); ctx.fill()
+    ctx.new_path(); ell(ctx, 15, -16, 80, 18); ctx.set_source_rgba(*bl); ctx.fill(); ctx.restore()
+    ctx.new_path(); ell(ctx, 88, -62, 44, 40); fs(ctx, bc, 4.5)
+    ctx.new_path(); ell(ctx, 104, -50, 24, 18); ctx.set_source_rgba(*white); ctx.fill()
+    ear = lerp(0, 0.5, droop)
+    ctx.save(); ctx.translate(66, -92); ctx.rotate(-0.4 + ear)
+    ctx.new_path(); ell(ctx, 0, 0, 18, 14); fs(ctx, hexc("#e89aa6"), 4); ctx.restore()
+    if eyes_closed:
+        ctx.new_path(); ctx.arc(100, -72, 8, 0.2, math.pi - 0.2); ctx.set_line_width(4); ctx.set_source_rgba(*INK); ctx.stroke()
+    else:
+        ctx.new_path(); ctx.arc(101, -72, 9, 0, 6.3); fs(ctx, white, 3.5)
+        ctx.new_path(); ctx.arc(103, -72, 5.5, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
+        ctx.new_path(); ctx.arc(105, -75, 2, 0, 6.3); ctx.set_source_rgba(*white); ctx.fill()
+    ch = chew * math.sin(t * 16)
+    ctx.new_path(); ell(ctx, 128, -58 + 2 * ch, 7, 6); ctx.set_source_rgba(*hexc("#c86a78")); ctx.fill()
+    ctx.new_path(); ctx.move_to(124, -52); ctx.curve_to(120, -42 + 5 * abs(ch), 110, -42, 104, -48); ctx.set_line_width(3.5); ctx.set_source_rgba(*INK); ctx.stroke()
+    if alpha < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha)
+    ctx.restore()
+
+_rabbit = rabbit
+def rabbit(*a, **k):
+    if CFG.get("animal") == "guinea":
+        k.pop("body", None) if CFG.get("friend_only") else None
+        return guinea(*a, **k)
+    return _rabbit(*a, **k)
+
 # ---------- props ----------
 def cage(ctx, k, squeeze=0.0):
     if k <= 0.002: return
@@ -87,8 +128,15 @@ def bowl_c(ctx, x, k, kind):
     ctx.save(); ctx.translate(x, FLOOR); ctx.scale(k, k)
     if kind == "carrots":
         for i, (dx, dy, r) in enumerate(((-30, -34, 0.5), (20, -38, -0.4), (-5, -28, 0.1), (45, -26, 0.3))): carrot(ctx, dx, dy, r)
+    if kind == "muesli":
+        random.seed(6)
+        for _ in range(40):
+            ctx.new_path(); ell(ctx, random.uniform(-40, 40), random.uniform(-36, -18), 7, 4.5); fs(ctx, hexc(random.choice(["#c98b3c", "#6b4a2a", "#e6c86a", "#e9715a"])), 2)
     if kind == "greens":
-        for i, dx in enumerate((-30, 0, 30)):
+        if CFG.get("peppers"):
+            ctx.new_path(); ctx.arc(-40, -34, 20, 0, 6.3); fs(ctx, hexc("#e8382f"), 4)
+            ctx.new_path(); ctx.arc(-14, -30, 17, 0, 6.3); fs(ctx, hexc("#f5b81f"), 4)
+        for i, dx in enumerate((6, 34)):
             ctx.new_path(); ell(ctx, dx, -40, 20, 30); fs(ctx, hexc(["#3fae4f", "#5ec06a", "#2f9e5a"][i]), 4)
     if kind == "pellets":
         random.seed(3)
@@ -190,9 +238,9 @@ def hook(ctx, lt):
     if a <= 0: return
     k = 0.9 + 0.1 * backout(lt / 0.3)
     ctx.save(); ctx.translate(W / 2, 330); ctx.scale(k, k); ctx.push_group()
-    text(ctx, "Your rabbit", 0, -50, 94, (1, 1, 1, 1), stroke=INK, sw=14, ink=False)
+    text(ctx, T("hook1", "Your rabbit"), 0, -50, 94, (1, 1, 1, 1), stroke=INK, sw=14, ink=False)
     text(ctx, "is NOT okay", 0, 55, 104, hexc("#ffd23f"), stroke=INK, sw=16, ink=False)
-    text(ctx, "in a cage", 0, 160, 94, (1, 1, 1, 1), stroke=INK, sw=14, ink=False)
+    text(ctx, T("hook3", "in a cage"), 0, 160, 94, (1, 1, 1, 1), stroke=INK, sw=14, ink=False)
     ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
 
 # ---------- frame ----------
@@ -213,7 +261,7 @@ def frame(ctx, i, lt):
             ctx.save(); ctx.translate(540, FLOOR); ctx.scale(ck, ck); ctx.translate(-540, -FLOOR)
             ek = ease((lt - 0.8) / 1.5) if at("bored") else (1.0 if idx > ORDER.index("bored") else 0.0)
             # carrots
-            bowl_c(ctx, 410, backout((lt - 0.2) / 0.4) if at("carrots") else (1 if past("carrots") else 0), "carrots")
+            bowl_c(ctx, 410, backout((lt - 0.2) / 0.4) if at("carrots") else (1 if past("carrots") else 0), CFG.get("bad_food", "carrots"))
             rabbit(ctx, 520, FLOOR - 5, 0.8, g, droop=0.55 + 0.45 * ek, squash=1 - 0.05 * ek, chew=1 if at("carrots") and lt > 0.5 else 0)
             if at("bored"):
                 stress(ctx, 690, 1000, backout((lt - 0.8) / 0.3))
@@ -222,7 +270,7 @@ def frame(ctx, i, lt):
             label(ctx, "bored", 420, 860, "#8a8a95", lt - 1.2, size=62, rot=-0.05)
             label(ctx, "stressed", 650, 915, "#e8382f", lt - 1.9, size=60, rot=0.05)
         if at("carrots"):
-            label(ctx, "too much sugar", 540, 860, "#e8382f", lt - 1.4, size=58)
+            label(ctx, T("l_bad", "too much sugar"), 540, 860, "#e8382f", lt - 1.4, size=58)
             cross(ctx, 760, 960, lt - 2.2)
     # ---------- pen phase
     if idx >= ORDER.index("pen"):
@@ -276,24 +324,24 @@ def frame(ctx, i, lt):
             arrow(ctx, TX0 + 10, TY0 - 40, TX1 - 10, TY0 - 40, "#ffd23f", ease((lt - 1.5) / 0.5))
             label(ctx, "2 meters+", 540, TY0 - 105, "#f0a500", lt - 1.8, size=62, rot=0)
         if at("hay"):
-            label(ctx, "hay first", 330, 840, "#c98f10", lt - 1.0, size=62)
+            label(ctx, T("l_hay", "hay first"), 330, 840, "#c98f10", lt - 1.0, size=62)
             checkmark(ctx, 500, 800, lt - 1.8)
         if at("greens"):
-            label(ctx, "leafy greens", 600, 850, "#2f9e5a", lt - 1.0, size=56)
-            label(ctx, "few pellets", 720, 960, "#8a6a3a", lt - 2.0, size=48, rot=0.05)
+            label(ctx, T("l_greens", "leafy greens"), 600, 850, "#2f9e5a", lt - 1.0, size=56)
+            label(ctx, T("l_pellets", "few pellets"), 720, 960, "#8a6a3a", lt - 2.0, size=48, rot=0.05)
         if at("water"):
-            label(ctx, "heavy bowl", 500, 880, "#2a86d1", lt - 0.9, size=58)
+            label(ctx, T("l_water", "heavy bowl"), 500, 880, "#2a86d1", lt - 0.9, size=58)
             checkmark(ctx, 620, 830, lt - 1.7)
         if at("hide"):
-            label(ctx, "safe spot", 790, 780, "#c98f55", lt - 1.2, size=58)
+            label(ctx, T("l_hide", "safe spot"), 790, 780, "#c98f55", lt - 1.2, size=58)
         if at("chew"):
-            label(ctx, "chew toys", 560, 880, "#c98f55", lt - 0.9, size=58)
+            label(ctx, T("l_chew", "chew toys"), 560, 880, "#c98f55", lt - 0.9, size=58)
         if at("friend"):
-            label(ctx, "a friend", 580, 840, "#ef5a7a", lt - 0.9, size=62)
+            label(ctx, T("l_friend", "a friend"), 580, 840, "#ef5a7a", lt - 0.9, size=62)
         if at("binky"):
-            label(ctx, "binky!", 540, 700, "#e63946", lt - 0.8, size=70)
+            label(ctx, T("l_joy", "binky!"), 540, 700, "#e63946", lt - 0.8, size=70)
         if at("run"):
-            label(ctx, "daily run time", 540, 760, "#2f9e5a", lt - 0.5, size=56)
+            label(ctx, T("l_run", "daily run time"), 540, 760, "#2f9e5a", lt - 0.5, size=56)
     ctx.restore()
     # ---- screen overlays
     if at("cage"): hook(ctx, lt)
@@ -314,6 +362,9 @@ def frame(ctx, i, lt):
         checkmark(ctx, 810, 360, lt - 1.1)
         label(ctx, "cage", 270, 470, "#e8382f", lt - 0.5, size=52, rot=0)
         label(ctx, "pen", 810, 470, "#2f9e5a", lt - 1.2, size=52, rot=0)
+    if at("end") and CFG.get("cta"):
+        a3 = backout((lt - 1.6) / 0.4)
+        ctx.save(); ctx.translate(W / 2, 600); ctx.scale(max(a3, 0.001), max(a3, 0.001)); text(ctx, CFG["cta"], 0, 0, 56, hexc("#ffd23f"), stroke=INK, sw=10, ink=False); ctx.restore()
     caption(ctx, s, lt)
 
 def render_shot(i, still=None):

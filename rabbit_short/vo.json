@@ -1,0 +1,67 @@
+[
+ {
+  "id": "cage",
+  "text": "Stop keeping your rabbit in a cage.",
+  "dur": 1.8815416666666667
+ },
+ {
+  "id": "bored",
+  "text": "It is bored, stiff, and stressed.",
+  "dur": 1.6985416666666666
+ },
+ {
+  "id": "carrots",
+  "text": "And carrots are mostly sugar.",
+  "dur": 1.5614583333333334
+ },
+ {
+  "id": "pen",
+  "text": "Give it a pen. Two meters, minimum.",
+  "dur": 2.0719583333333333
+ },
+ {
+  "id": "hay",
+  "text": "Hay, all day.",
+  "dur": 0.9367916666666667
+ },
+ {
+  "id": "greens",
+  "text": "Fresh greens, and a few pellets.",
+  "dur": 1.7129583333333334
+ },
+ {
+  "id": "water",
+  "text": "A heavy water bowl.",
+  "dur": 1.15825
+ },
+ {
+  "id": "hide",
+  "text": "A hideout, to feel safe.",
+  "dur": 1.4330416666666668
+ },
+ {
+  "id": "chew",
+  "text": "Something to chew.",
+  "dur": 1.044375
+ },
+ {
+  "id": "friend",
+  "text": "And a friend.",
+  "dur": 0.731
+ },
+ {
+  "id": "binky",
+  "text": "Weeks later, binkies everywhere.",
+  "dur": 1.774875
+ },
+ {
+  "id": "run",
+  "text": "Daily run time, always.",
+  "dur": 1.611375
+ },
+ {
+  "id": "end",
+  "text": "A cage is a box. A pen is a home.",
+  "dur": 2.6370833333333334
+ }
+]

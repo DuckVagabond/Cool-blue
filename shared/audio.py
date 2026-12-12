@@ -1,5 +1,5 @@
 import os, json, numpy as np, soundfile as sf
-D = os.path.dirname(os.path.abspath(__file__))
+D = os.path.abspath(os.environ["VIDEO_DIR"])
 sr = 24000
 shots = json.load(open(os.path.join(D,"shots.json")))
 total = shots[-1]["start"] + shots[-1]["dur"]

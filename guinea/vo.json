@@ -1,0 +1,67 @@
+[
+ {
+  "id": "cage",
+  "text": "Your guinea pig is not okay in this tiny cage.",
+  "dur": 2.6849583333333333
+ },
+ {
+  "id": "bored",
+  "text": "It looks fine, but it is lonely, bored, and stressed.",
+  "dur": 3.0119166666666666
+ },
+ {
+  "id": "carrots",
+  "text": "And a bowl of seed mix is not a diet.",
+  "dur": 2.14475
+ },
+ {
+  "id": "pen",
+  "text": "So give it space. Two square meters, minimum.",
+  "dur": 2.7632083333333335
+ },
+ {
+  "id": "hay",
+  "text": "Hay first. Unlimited, every single day.",
+  "dur": 2.5917916666666665
+ },
+ {
+  "id": "greens",
+  "text": "Then peppers and greens, because guinea pigs need vitamin C.",
+  "dur": 3.8394583333333334
+ },
+ {
+  "id": "water",
+  "text": "Add a heavy water bowl.",
+  "dur": 1.2991666666666666
+ },
+ {
+  "id": "hide",
+  "text": "Add a hideout, because guinea pigs are shy.",
+  "dur": 2.3150833333333334
+ },
+ {
+  "id": "chew",
+  "text": "And something to chew, to keep those teeth worn down.",
+  "dur": 3.099833333333333
+ },
+ {
+  "id": "friend",
+  "text": "Guinea pigs are herd animals. They need a friend.",
+  "dur": 2.927125
+ },
+ {
+  "id": "binky",
+  "text": "Weeks later, it popcorns with joy.",
+  "dur": 2.090333333333333
+ },
+ {
+  "id": "run",
+  "text": "Clean the pen every few days, and keep it dry.",
+  "dur": 2.6614583333333335
+ },
+ {
+  "id": "end",
+  "text": "A cage is a box. A pen is a home.",
+  "dur": 2.6370833333333334
+ }
+]
