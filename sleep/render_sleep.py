@@ -93,7 +93,9 @@ def thermo(ctx, x, y, level, col, k=1.0):
 
 def phone_prop(ctx, x, y, rot, glow=1.0, w=76, h=140):
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
-    ctx.new_path(); rrect(ctx, -w / 2, -h / 2, w, h, 12); fill_grad(ctx, lingrad(0, -h / 2, 0, h / 2, [(0, C("#6a9cf0")), (1, C("#2a4fa8"))]) if glow > 0.2 else C("#1a1c28"), 4)
+    ctx.new_path(); rrect(ctx, -w / 2, -h / 2, w, h, 12)
+    if glow > 0.2: fill_grad(ctx, lingrad(0, -h / 2, 0, h / 2, [(0, C("#6a9cf0")), (1, C("#2a4fa8"))]), 4)
+    else: fs(ctx, C("#1a1c28"), 4)
     ctx.restore()
 
 def cup(ctx, x, y, s, t):
@@ -110,8 +112,8 @@ def sparkle(ctx, x, y, r, a):
     ctx.new_path(); ctx.move_to(x, y - r); ctx.curve_to(x, y, x, y, x + r, y); ctx.curve_to(x, y, x, y, x, y + r); ctx.curve_to(x, y, x, y, x - r, y); ctx.curve_to(x, y, x, y, x, y - r)
     ctx.set_source_rgba(1, 1, 0.8, a); ctx.fill()
 
-CAM = dict(hook=(540, 900, 1.1), phone=(540, 900, 1.15), coffee=(540, 880, 1.12), clock=(540, 880, 1.12), hot=(540, 900, 1.12), bedtime=(540, 890, 1.12),
-           dim=(640, 920, 1.15), cool=(540, 900, 1.12), breathe=(540, 930, 1.18), week=(540, 900, 1.15), end=(540, 900, 1.1))
+CAM = dict(hook=(540, 840, 1.1), phone=(540, 840, 1.1), coffee=(540, 840, 1.1), clock=(540, 840, 1.1), hot=(540, 840, 1.1), bedtime=(540, 840, 1.1),
+           dim=(560, 850, 1.1), cool=(540, 840, 1.1), breathe=(540, 840, 1.1), week=(540, 840, 1.1), end=(540, 840, 1.1))
 def camera(i, lt, g):
     s = shots[i]; tgt = CAM[s["id"]]; prev = CAM[shots[i - 1]["id"]] if i > 0 else tgt
     u = ease(lt / 0.6); cx, cy, z = (lerp(prev[j], tgt[j], u) for j in range(3))
@@ -211,7 +213,7 @@ def frame(ctx, i, lt, fno=0):
     if sid == "week": tag(ctx, "1 week later", lt - 0.05)
     if sid in ("bedtime", "dim", "cool") and lt < 0.22: ctx.set_source_rgba(1, 1, 1, 0.4 * (1 - lt / 0.22)); ctx.paint()
     vignette(ctx, 0.4); grain(ctx, fno)
-    caption3(ctx, s, lt)
+    caption3(ctx, s, lt, y=1500)
 
 def render_shot(i, still=None):
     s = shots[i]; surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
