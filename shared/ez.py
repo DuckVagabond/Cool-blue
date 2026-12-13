@@ -129,7 +129,7 @@ def icon(ctx, name, x, y, size, rot=0.0, col=None):
     ICONS[name](ctx, col); ctx.restore()
 
 # ---------------------------------------------------------------- mascot: the duck
-def duck(ctx, x, y, s, mood, t, flip=False):
+def duck(ctx, x, y, s, mood, t, flip=False, gaze=(0.0, 0.0)):
     """mood: 0 sad, 1 neutral, 2 happy, 3 shocked"""
     bob = 5 * math.sin(t * 3.2); sq = 1 + 0.03 * math.sin(t * 6.0)
     ctx.save(); ctx.translate(x, y + bob); ctx.scale(s * (-1 if flip else 1), s * sq)
@@ -149,7 +149,7 @@ def duck(ctx, x, y, s, mood, t, flip=False):
     elif blink: ctx.new_path(); ctx.move_to(ex - 12, ey); ctx.line_to(ex + 12, ey); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
     else:
         if mood == 3: ctx.new_path(); ctx.arc(ex, ey, 20, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill_preserve(); ctx.set_line_width(5); ctx.set_source_rgba(*INK); ctx.stroke()
-        ctx.new_path(); ctx.arc(ex + (3 if mood == 3 else 0), ey, 9 if mood != 3 else 6, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
+        ctx.new_path(); ctx.arc(ex + (3 if mood == 3 else 0) + 5 * gaze[0], ey + 4 * gaze[1], 9 if mood != 3 else 6, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
         if mood == 0: ctx.new_path(); ctx.move_to(ex - 20, ey - 8); ctx.line_to(ex + 18, ey - 26); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
     if mood == 0:
         u = (t * 0.8) % 1; ctx.new_path(); ctx.move_to(hx - 36, hy - 60 + u * 30); ctx.curve_to(hx - 48, hy - 40 + u * 30, hx - 28, hy - 40 + u * 30, hx - 36, hy - 60 + u * 30); ctx.set_source_rgba(0.5, 0.8, 1, 1 - u); ctx.fill()
@@ -195,6 +195,18 @@ def pop(ctx, x, y, t, lt, anim="none", rot=0.0, g=0.0):
     if anim == "spin": rot += g * 1.5
     ctx.rotate(rot); ctx.scale(max(k, .001), max(k, .001)); return True
 
+def _fit(ctx, s, x, size):
+    """scale the current transform down so text centred at x stays inside the safe width"""
+    ctx.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+    wd = ctx.text_extents(s)[4] + 30; maxw = 2 * (min(x, W - x) - 50)
+    if wd > maxw > 0: k = maxw / wd; ctx.scale(k, k)
+
+def focus_of(it):
+    k = it[0]
+    if k in ("icon", "stack", "text", "speech"): return (it[2], it[3])
+    if k in ("card", "bar", "num", "chart", "ring", "gauge", "wipe", "phone", "wave"): return (it[1], it[2])
+    return None
+
 def draw_item(ctx, it, lt, g):
     kind = it[0]; o = it[-1] if isinstance(it[-1], dict) else {}; t = o.get("t", 0.3)
     ctx.save()
@@ -203,7 +215,7 @@ def draw_item(ctx, it, lt, g):
         if pop(ctx, x, y, t, lt, o.get("a", "none"), o.get("rot", 0.0), g): icon(ctx, name, 0, 0, size, 0, o.get("col"))
     elif kind == "text":
         _, s, x, y, size, col = it[:6]
-        if pop(ctx, x, y, t, lt, o.get("a", "none"), o.get("rot", 0.0), g): text(ctx, s, 0, 0, size, C(col) if isinstance(col, str) else col, stroke=INK if o.get("ink", True) else (0, 0, 0, 0), sw=o.get("sw", 11), ink=False)
+        if pop(ctx, x, y, t, lt, o.get("a", "none"), o.get("rot", 0.0), g): _fit(ctx, s, x, size); text(ctx, s, 0, 0, size, C(col) if isinstance(col, str) else col, stroke=INK if o.get("ink", True) else (0, 0, 0, 0), sw=o.get("sw", 11), ink=False)
     elif kind == "card":
         _, x, y, w, h, rows = it[:6]
         if pop(ctx, x, y, t, lt, o.get("a", "none"), o.get("rot", 0.0), g):
@@ -231,7 +243,7 @@ def draw_item(ctx, it, lt, g):
     elif kind == "num":
         _, x, y, size, v0, v1, fmt, col = it[:8]; t0, t1 = o.get("t0", 0.5), o.get("t1", 1.8)
         if pop(ctx, x, y, t, lt, o.get("a", "none"), 0, g):
-            v = lerp(v0, v1, ease((lt - t0) / max(t1 - t0, .1))); text(ctx, fmt % v, 0, 0, size, C(col), stroke=INK, sw=o.get("sw", 14), ink=False)
+            v = lerp(v0, v1, ease((lt - t0) / max(t1 - t0, .1))); _fit(ctx, fmt % v1, x, size); text(ctx, fmt % v, 0, 0, size, C(col), stroke=INK, sw=o.get("sw", 14), ink=False)
     elif kind == "mark":
         _, name, x, y, size = it[:5]
         if pop(ctx, x, y, t, lt, "none", 0, g): icon(ctx, "check" if name == "check" else "cross", 0, 0, size)
@@ -254,7 +266,9 @@ def draw_item(ctx, it, lt, g):
         if pop(ctx, x, y, t, lt, "none", 0, g):
             v = lerp(v0, v1, ease((lt - t0) / max(t1 - t0, .1))); ctx.new_path(); ctx.arc(0, 0, r, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill_preserve(); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
             ctx.new_path(); ctx.arc(0, 0, r * 0.78, -math.pi / 2, -math.pi / 2 + 6.2832 * clamp(v)); ctx.set_line_width(r * 0.22); ctx.set_source_rgba(*C(col)); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
-            if o.get("label"): text(ctx, o["label"] % (v * o.get("scale", 100)) if "%" in o["label"] else o["label"], 0, 2, r * 0.5, C("#2a2d3a"), stroke=(0, 0, 0, 0), sw=0, ink=False)
+            if o.get("label"):
+                lab_ = o["label"] % (v * o.get("scale", 100)) if "%" in o["label"] else o["label"]; ctx.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(r * 0.5)
+                fsz = r * 0.5 * min(1.0, r * 1.15 / max(ctx.text_extents(lab_)[4], 1)); text(ctx, lab_, 0, 2, fsz, C("#2a2d3a"), stroke=(0, 0, 0, 0), sw=0, ink=False)
     elif kind == "stack":
         _, name, x, y, size, n, dx, dy = it[:8]
         for q in range(n):
@@ -294,6 +308,17 @@ def draw_item(ctx, it, lt, g):
             a = math.pi + math.pi * clamp(v) + 0.03 * math.sin(g * 20) * (1 if v > .8 else 0); ctx.new_path(); ctx.move_to(0, 0); ctx.line_to(r * 0.7 * math.cos(a), r * 0.7 * math.sin(a)); ctx.set_line_width(10); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
             ctx.new_path(); ctx.arc(0, 0, 14, 0, 6.3); fill_grad(ctx, C("#2a2d3a"), 4)
             if o.get("label"): text(ctx, o["label"], 0, 44, r * 0.34, (1, 1, 1, 1), stroke=INK, sw=8, ink=False)
+    elif kind == "wipe":
+        _, x, y, size, d0, d1 = it[:6]; t0, t1 = o.get("t0", 0.5), o.get("t1", 1.8)
+        if pop(ctx, x, y, t, lt, o.get("a", "none"), 0, g):
+            u = ease((lt - t0) / max(t1 - t0, .1)); dirt = lerp(d0, d1, u); ctx.scale(size, size)
+            ICONS["window"](ctx, None); ctx.save(); ctx.new_path(); rrect(ctx, -0.9, -1, 1.8, 2, 0.1); ctx.clip(); rnd = random.Random(4)
+            for k in range(11):
+                yy = -1.0 + k * 0.2 + rnd.uniform(-.05, .05); ctx.new_path(); ctx.move_to(-1, yy); ctx.line_to(1, yy + 0.35 + rnd.uniform(-.1, .1)); ctx.set_line_width(0.13); ctx.set_source_rgba(0.86, 0.82, 0.7, 0.62 * dirt); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+            ctx.restore()
+            if d1 < d0 and 0 < u < 1: ctx.new_path(); ctx.move_to(-0.9 + 1.8 * u, -1); ctx.line_to(-0.9 + 1.8 * u, 1); ctx.set_line_width(0.1); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.stroke()
+            if d1 == 0 and u >= 1:
+                for q in range(4): sx = -0.6 + q * 0.4; ctx.save(); ctx.translate(sx, -0.5 + 0.5 * math.sin(g * 3 + q)); ctx.scale(0.18, 0.18); ctx.new_path(); ctx.move_to(0, -1); ctx.curve_to(0, 0, 0, 0, 1, 0); ctx.curve_to(0, 0, 0, 0, 0, 1); ctx.curve_to(0, 0, 0, 0, -1, 0); ctx.curve_to(0, 0, 0, 0, 0, -1); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill(); ctx.restore()
     elif kind == "burst":
         _, x, y, r = it[:4]; u = (lt - t) / 0.7
         if 0 < u < 1:
@@ -309,12 +334,61 @@ def transition(ctx, lt, acc):
     u = lt / 0.3; ctx.save(); x = lerp(-300, W + 300, ease(u)); ctx.new_path(); ctx.move_to(x - 200, 0); ctx.line_to(x + 100, 0); ctx.line_to(x - 100, H); ctx.line_to(x - 400, H); ctx.close_path(); ctx.set_source_rgba(*acc[:3], 0.55 * (1 - u)); ctx.fill(); ctx.restore()
 
 # ---------------------------------------------------------------- video driver
-def auto_sfx(ids):
+def prep_items(items, words):
+    """resolve word-triggered timings: {"w": "salt"} -> t = when the voice says that word (+caption offset); "w0"/"w1" likewise for t0/t1 spans"""
+    def when(wd, nth=0):
+        n = 0
+        for (w, a, b) in (words or []):
+            if w.strip(".,!?;:").lower() == wd.lower():
+                if n == nth: return a + VO_OFF
+                n += 1
+        return None
+    out = []
+    for it in items:
+        o = it[-1] if isinstance(it[-1], dict) else None
+        if o and ("w" in o or "w0" in o or "w1" in o):
+            o = dict(o)
+            if "w" in o:
+                t = when(o["w"], o.get("n", 0))
+                if t is not None: o["t"] = t
+            if "w0" in o:
+                t = when(o["w0"], o.get("n0", 0))
+                if t is not None: o["t0"] = t
+            if "w1" in o:
+                t = when(o["w1"], o.get("n1", 0))
+                if t is not None: o["t1"] = t
+            it = tuple(it[:-1]) + (o,)
+        out.append(it)
+    return out
+
+def auto_sfx(ids, spec=None, D=None):
+    """Static pattern per shot kind; with a spec, effects are synced to the item events (check=ding, cross=buzz, counters=coin, burst=sparkle)."""
+    base = {"hook": [(0.0, "riser")], "m1": [(0.15, "whoosh")], "m2": [(0.15, "whoosh")], "m3": [(0.15, "whoosh")], "f1": [(0.15, "whoosh")], "f2": [(0.15, "whoosh")], "f3": [(0.15, "whoosh")],
+            "res": [(0.2, "sparkle"), (1.4, "grow")], "end": [(0.15, "whoosh"), (2.2, "buzz")]}
     out = {}
-    for k, sid in zip(KINDS, ids):
-        out[sid] = {"hook": [(0.0, "riser"), (2.2, "buzz")], "m1": [(0.15, "whoosh"), (1.5, "buzz")], "m2": [(0.15, "whoosh"), (1.5, "buzz")], "m3": [(0.15, "whoosh"), (1.5, "buzz")],
-                    "f1": [(0.15, "whoosh"), (1.3, "ding")], "f2": [(0.15, "whoosh"), (1.3, "ding")], "f3": [(0.15, "whoosh"), (1.3, "ding"), (1.9, "sparkle")],
-                    "res": [(0.2, "sparkle"), (0.8, "ding"), (1.4, "grow")], "end": [(0.15, "whoosh"), (2.2, "buzz")]}[k]
+    for idx, (k, sid) in enumerate(zip(KINDS, ids)):
+        ev = list(base[k])
+        if spec is None:
+            ev += {"hook": [(2.2, "buzz")], "m1": [(1.5, "buzz")], "m2": [(1.5, "buzz")], "m3": [(1.5, "buzz")], "f1": [(1.3, "ding")], "f2": [(1.3, "ding")], "f3": [(1.3, "ding")], "res": [(0.8, "ding")], "end": []}[k]
+        else:
+            its = spec.SHOTS[idx] if spec.SHOTS[idx] is not None else spec.SHOTS[0]
+            if D:
+                try: its = prep_items(its, json.load(open(os.path.join(D, "vo.json")))[idx].get("words"))
+                except Exception: pass
+            first_icon = True
+            for it in its:
+                o = it[-1] if isinstance(it[-1], dict) else {}; t = o.get("t", 0.3)
+                if it[0] == "mark": ev.append((t + 0.05, "ding" if it[1] == "check" else "buzz"))
+                elif it[0] in ("num", "chart", "wave", "gauge", "ring"): ev.append((o.get("t0", 0.5), "coin" if it[0] == "num" else "pop"))
+                elif it[0] == "burst": ev.append((t, "sparkle"))
+                elif it[0] in ("icon", "card", "phone", "speech", "wipe", "stack") and first_icon: ev.append((t, "pop")); first_icon = False
+            if k == "res": ev.append((0.8, "ding"))
+            if k == "hook": ev.append((2.2, "buzz"))
+        ev.sort(); keep = []
+        for t, n in ev:
+            if keep and abs(t - keep[-1][0]) < 0.1 and n == keep[-1][1]: continue
+            keep.append((t, n))
+        out[sid] = keep
     return out
 
 def run(D, spec):
@@ -322,17 +396,24 @@ def run(D, spec):
     assert len(shots) == 9, "ez videos need exactly 9 lines"
     theme = spec.THEME; items = list(spec.SHOTS)
     if items[8] is None: items[8] = items[0]
+    items = [prep_items(its, shots[k].get("words")) for k, its in enumerate(items)]
     def frame(ctx, i, lt, fno=0, cover=False):
         s = shots[i]; kind = KINDS[i]; g = s["start"] + lt; good = kind in GOOD
         bg(ctx, theme, good, g, kind)
         z = 1.0 + 0.05 * max(0, 1 - lt / 0.2) ** 2
         ctx.save(); ctx.translate(W / 2, 950); ctx.scale(z, z); ctx.translate(-W / 2, -950)
+        if kind in ("hook", "end"): ctx.save(); ctx.translate(0, 80)
         for it in items[i]: draw_item(ctx, it, lt, g)
+        if kind in ("hook", "end"): ctx.restore()
         mx, my, ms = getattr(spec, "MASCOT", (540, 1235, 1.15)); mood = spec.MOODS[i]
         yo = xo = 0.0
         if kind in GOOD and 1.3 < lt < 1.8: u = (lt - 1.3) / 0.5; yo = -70 * 4 * u * (1 - u)
         if kind in ("m1", "m2", "m3") and 1.4 < lt < 2.1: xo = 9 * math.sin(lt * 42) * (2.1 - lt)
-        duck(ctx, mx + xo, my + yo, ms, mood, g)
+        gz = (0.0, 0.0)
+        for it_ in items[i]:
+            f_ = focus_of(it_)
+            if f_: gz = (clamp((f_[0] - mx) / 350.0, -1, 1), clamp((f_[1] - my) / 600.0, -1, 0.2)); break
+        duck(ctx, mx + xo, my + yo, ms, mood, g, False, gz)
         if kind == "res": sparkles(ctx, g)
         ctx.restore()
         if kind == "res" and getattr(spec, "RESULT", None):

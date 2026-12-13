@@ -55,6 +55,7 @@ def bigtext(ctx, lines, lt, hold):
     ctx.save(); ctx.push_group()
     for j, (s, y, sz, col) in enumerate(lines):
         k = 0.4 + 0.6 * spring((lt + 0.4 - 0.12 * j) / 0.45)
+        ctx.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(sz); k *= min(1.0, 940 / max(ctx.text_extents(s)[4], 1))
         ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k); text(ctx, s, 5, 9, sz, (0, 0, 0, .3), stroke=(0, 0, 0, .3), sw=18, ink=False); text(ctx, s, 0, 0, sz, col, stroke=INK, sw=15, ink=False); ctx.restore()
     ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
 def hudbar(ctx, label, v, y=1610, invert=False):

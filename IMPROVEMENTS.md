@@ -7,3 +7,8 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 2 | eyes | Cut transition (accent wipe), per-video music progression/tempo, sad-duck eyebrows fixed (looked angry), bigger props | Audio/visual variety, readability |
 | 3 | laundry | Concrete result pill in the payoff shot ("smells fresh") | Quantified payoff is more convincing |
 | 4 | storage | Duck hops on fixes and shakes on mistakes | Mascot reacts to the content |
+| 5 | language | Text auto-fit (numbers like "2000 videos" ran off screen in storage), speech-bubble and waveform primitives, hook props shifted down so they never touch the title | Layout bugs found in my review of eyes/laundry/storage |
+| 6 | speaking | Sound effects synced to what happens on screen (ding on every check, buzz on every cross, coin tick on counters) instead of fixed times | Audio now matches the visuals |
+| 7 | windows | Items appear exactly when the voice says the matching word (word-triggered timing) and SFX follow | Visuals were previously on fixed timers, not tied to the narration |
+| 8 | fuel | Duck's eyes follow the main object on screen; gauge primitive; word-triggered timing on all items | Mascot feels attentive, not static |
+| 7b | (all) | Hook titles auto-fit the screen width; first prop of each shot appears immediately (no empty stage) | Seen in windows review |
