@@ -253,8 +253,9 @@ def draw_item(ctx, it, lt, g):
     elif kind == "arrow":
         _, x0, y0, x1, y1, col = it[:6]; u = ease((lt - t) / 0.6)
         if u > 0:
+            aw = o.get("w") if isinstance(o.get("w"), (int, float)) else 16
             ex, ey = lerp(x0, x1, u), lerp(y0, y1, u); a = math.atan2(y1 - y0, x1 - x0)
-            ctx.new_path(); ctx.move_to(x0, y0); ctx.line_to(ex, ey); ctx.set_line_width(o.get("w", 16)); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke_preserve(); ctx.set_line_width(o.get("w", 16) - 7); ctx.set_source_rgba(*C(col)); ctx.stroke()
+            ctx.new_path(); ctx.move_to(x0, y0); ctx.line_to(ex, ey); ctx.set_line_width(aw); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke_preserve(); ctx.set_line_width(aw - 7); ctx.set_source_rgba(*C(col)); ctx.stroke()
             ctx.new_path(); ctx.move_to(ex, ey); ctx.line_to(ex - 44 * math.cos(a - 0.5), ey - 44 * math.sin(a - 0.5)); ctx.line_to(ex - 44 * math.cos(a + 0.5), ey - 44 * math.sin(a + 0.5)); ctx.close_path(); fill_grad(ctx, C(col), 5)
     elif kind == "chart":
         _, x, y, w, h, pts, col = it[:7]; t0, t1 = o.get("t0", 0.5), o.get("t1", 2.0)

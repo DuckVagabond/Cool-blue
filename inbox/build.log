@@ -1,23 +1,2 @@
-Traceback (most recent call last):
-  File "/home/user/Cool-blue/inbox/render.py", line 6, in <module>
-    ez.main(HERE, spec)
-    ~~~~~~~^^^^^^^^^^^^
-  File "/home/user/Cool-blue/inbox/../shared/ez.py", line 470, in main
-    kit.main(D, shots, frame); print("total", round(TOTAL, 2))
-    ~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/home/user/Cool-blue/inbox/../shared/kit.py", line 43, in main
-    for a in sys.argv[2:]: render_shot(int(a))
-                           ~~~~~~~~~~~^^^^^^^^
-  File "/home/user/Cool-blue/inbox/../shared/kit.py", line 36, in render_shot
-    frame(ctx, i, f / FPS, int(s["start"] * FPS) + f); surf.flush(); p.stdin.write(bytes(surf.get_data()))
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/Cool-blue/inbox/../shared/ez.py", line 433, in frame
-    for it in items[i]: draw_item(ctx, it, 2.2 if cover else lt, g)
-                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/Cool-blue/inbox/../shared/ez.py", line 257, in draw_item
-    ctx.new_path(); ctx.move_to(x0, y0); ctx.line_to(ex, ey); ctx.set_line_width(o.get("w", 16)); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke_preserve(); ctx.set_line_width(o.get("w", 16) - 7); ctx.set_source_rgba(*C(col)); ctx.stroke()
-                                                              ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/site-packages/cairocffi/context.py", line 580, in set_line_width
-    cairo.cairo_set_line_width(self._pointer, width)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-TypeError: must be real number, not str
+audio ok 26.686833333333333
+QA inbox: scenes 9/9 dur 26.7s (expected 26.7) size 36MB loudness -15.1 LUFS peak -1.2 dB -> OK

@@ -77,6 +77,9 @@ def caption3(ctx, shot, lt, y=1390, size=72):
     ch = next(c for c in chunks if cur in c)
     ctx.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
     words = [ws[i][0].strip(".,!?;:").lower() for i in ch]; wd = [ctx.text_extents(w)[4] for w in words]; sp = size * 0.28
+    tot0 = sum(wd) + sp * (len(words) - 1)
+    if tot0 > 960:
+        size = size * 960 / tot0; ctx.set_font_size(size); wd = [ctx.text_extents(w)[4] for w in words]; sp = size * 0.28
     total = sum(wd) + sp * (len(words) - 1); x = W / 2 - total / 2
     for i, w, wi in zip(ch, words, wd):
         act = i == cur; k = 1.0

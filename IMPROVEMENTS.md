@@ -14,3 +14,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 7b | (all) | Hook titles auto-fit the screen width; first prop of each shot appears immediately (no empty stage) | Seen in windows review |
 | 9 | inbox | Duck sad face redrawn (it read as angry); cover thumbnails show props fully formed; first prop of a shot always appears immediately | Review of cover.png |
 | 10 | sunscreen | Seamless loop: the last frame now matches the first (title fades back in, hook prop pre-placed, same mood and HUD) | The old loop jumped from an empty stage to a full one |
+| 11 | inbox | Captions auto-shrink to fit 960 px (long triples were clipping) | Seen on 'unsubscribe from everything' |
