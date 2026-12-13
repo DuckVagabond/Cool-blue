@@ -22,6 +22,7 @@ def badge(ctx, txt, good, lt):
 def overlay(ctx, shots, i, lt, fno, total, badges, cap_y=1500):
     s = shots[i]; progress(ctx, s["start"] + lt, total)
     if s["id"] in badges: badge(ctx, badges[s["id"]][0], badges[s["id"]][1], lt)
+    if s["id"] == "result": cta(ctx, lt)
     vignette(ctx, 0.25); grain(ctx, fno); caption3(ctx, s, lt, y=cap_y)
 def main(D, shots, frame):
     os.makedirs(os.path.join(D, "scenes"), exist_ok=True); order = [s["id"] for s in shots]
@@ -40,3 +41,38 @@ def main(D, shots, frame):
             sid, t = a.split(":"); render_shot(order.index(sid), float(t))
     else:
         for a in sys.argv[2:]: render_shot(int(a))
+
+# ---- v4 additions ----
+def limb(ctx, pts, w, col):
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for ww, c in ((w + 10, INK), (w, col)):
+        ctx.new_path(); ctx.move_to(*pts[0])
+        for p in pts[1:]: ctx.line_to(*p)
+        ctx.set_line_width(ww); ctx.set_source_rgba(*c); ctx.stroke()
+def bigtext(ctx, lines, lt, hold):
+    a = 1 - ease((lt - hold) / 0.4)
+    if a <= 0: return
+    ctx.save(); ctx.push_group()
+    for j, (s, y, sz, col) in enumerate(lines):
+        k = 0.4 + 0.6 * spring((lt + 0.4 - 0.12 * j) / 0.45)
+        ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k); text(ctx, s, 5, 9, sz, (0, 0, 0, .3), stroke=(0, 0, 0, .3), sw=18, ink=False); text(ctx, s, 0, 0, sz, col, stroke=INK, sw=15, ink=False); ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+def hudbar(ctx, label, v, y=1610, invert=False):
+    """pill meter at the bottom; v in 0..1; green when good"""
+    good = (1 - v) if invert else v
+    col = (1, 0.31, 0.37, 1) if good < 0.35 else ((1, 0.69, 0.18, 1) if good < 0.7 else (0.18, 0.81, 0.42, 1))
+    ctx.save(); ctx.translate(W / 2, y)
+    ctx.new_path(); rrect(ctx, -300, -40, 600, 80, 40); ctx.set_source_rgba(0.1, 0.1, 0.18, 0.8); ctx.fill_preserve(); ctx.set_line_width(5); ctx.set_source_rgba(1, 1, 1, 0.5); ctx.stroke()
+    text(ctx, label, -180, 2, 26, (1, 1, 1, 0.85), stroke=(0, 0, 0, 0), sw=0, ink=False)
+    ctx.new_path(); rrect(ctx, -60, -14, 330, 28, 14); ctx.set_source_rgba(1, 1, 1, 0.2); ctx.fill()
+    ctx.new_path(); rrect(ctx, -60, -14, max(28, 330 * clamp(v)), 28, 14); ctx.set_source_rgba(*col); ctx.fill(); ctx.restore()
+def sparkles(ctx, g, n=12, y0=560, span=700):
+    for q in range(n):
+        x = 120 + (q * 137) % 860; y = y0 + (q * 91) % span; r = 8 + q % 3 * 4; a = 0.5 + 0.4 * math.sin(g * 3 + q)
+        ctx.new_path(); ctx.arc(x, y, r, 0, 6.3); ctx.set_source_rgba(1, 1, 0.6, a); ctx.fill()
+def cta(ctx, lt):
+    k = spring((lt - 1.2) / 0.5)
+    if k <= 0: return
+    ctx.save(); ctx.translate(W / 2, 1610); ctx.scale(max(k, .001), max(k, .001))
+    ctx.new_path(); rrect(ctx, -270, -36, 540, 72, 36); ctx.set_source_rgba(1, 0.85, 0.25, 1); ctx.fill_preserve(); ctx.set_line_width(6); ctx.set_source_rgba(*INK); ctx.stroke()
+    text(ctx, "Follow for part 2", 0, 2, 38, INK, stroke=(0, 0, 0, 0), sw=0, ink=False); ctx.restore()
