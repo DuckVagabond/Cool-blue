@@ -64,8 +64,15 @@ for s in shots:
 voice = hp(voice, 70); thr = 0.25; voice = np.where(np.abs(voice) > thr, np.sign(voice) * (thr + (np.abs(voice) - thr) * 0.45), voice)
 # music: warm pad + plucks
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
-prog = [[48, 55, 59, 64], [45, 52, 57, 60], [41, 48, 52, 57], [43, 50, 55, 59]]
-music = np.zeros(N); bar = 4 * 60 / 84; t = np.arange(N) / sr
+import zlib
+PROGS = [[[48, 55, 59, 64], [45, 52, 57, 60], [41, 48, 52, 57], [43, 50, 55, 59]],
+         [[50, 57, 62, 65], [46, 53, 58, 62], [43, 50, 55, 58], [45, 52, 57, 61]],
+         [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]],
+         [[52, 59, 64, 67], [48, 55, 60, 64], [45, 52, 57, 60], [47, 54, 59, 63]]]
+BPMS = [84, 92, 78, 98]
+_ms = int(os.environ.get("MUSIC_SEED", zlib.crc32(os.path.basename(D).encode()) % 4)) if os.path.basename(D) not in ("rabbit", "guinea", "plant", "robux", "battery", "sleep") else 0
+prog = PROGS[_ms]; BPM = BPMS[_ms]
+music = np.zeros(N); bar = 4 * 60 / BPM; t = np.arange(N) / sr
 for b in range(int(total / bar) + 2):
     ch = prog[b % 4]; s0 = b * bar
     for m in ch:
@@ -77,7 +84,7 @@ def pluck(f, dur, amp):
     n = int(dur * sr); p = int(sr / f); buf = rng.uniform(-1, 1, p); out = np.zeros(n)
     for i in range(n): out[i] = buf[i % p]; buf[i % p] = 0.5 * (buf[i % p] + buf[(i + 1) % p]) * 0.996
     return out * amp
-cache = {}; e = 60 / 84 / 2; k = 0; tt = 0.0; pat = [0, 2, 1, 3, 2, 1, 3, 2]
+cache = {}; e = 60 / BPM / 2; k = 0; tt = 0.0; pat = [0, 2, 1, 3, 2, 1, 3, 2]
 while tt < total:
     ch = prog[(k // 8) % 4]; m = ch[pat[k % 8]] + 24
     if m not in cache: cache[m] = pluck(hz(m), 1.0, 0.5)
