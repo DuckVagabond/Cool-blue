@@ -9,7 +9,7 @@ def lingrad(x0, y0, x1, y1, stops):
     for o, c in stops: g.add_color_stop_rgba(o, *c)
     return g
 def fill_grad(ctx, g, lw=5, stroke=INK):
-    ctx.set_source(g); ctx.fill_preserve(); ctx.set_line_width(lw); ctx.set_source_rgba(*stroke); ctx.stroke()
+    (ctx.set_source_rgba(*g) if isinstance(g, tuple) else ctx.set_source(g)); ctx.fill_preserve(); ctx.set_line_width(lw); ctx.set_source_rgba(*stroke); ctx.stroke()
 def shadow(ctx, cx, cy, rx, ry, a=0.28):
     ctx.save(); ctx.translate(cx, cy); ctx.scale(rx, ry)
     g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, 0, 0, 0, a); g.add_color_stop_rgba(0.6, 0, 0, 0, a * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, 0)
