@@ -1,0 +1,62 @@
+# Post captions (batch of 15)
+
+## coffee
+Coffee tastes bitter? You're probably making these 3 mistakes ☕
+#coffee #coffeetok #lifehacks #howto #learnontiktok
+
+## eyes
+Tired eyes after screens? Fix it in 3 steps 👀
+#eyestrain #screentime #healthtips #lifehacks #learnontiktok
+
+## laundry
+Why your clothes still smell after washing 🧺
+#laundry #cleaninghacks #lifehacks #homehacks #learnontiktok
+
+## storage
+Phone storage always full? Do this instead 📱
+#phonehacks #iphone #android #techtips #learnontiktok
+
+## language
+Years of study, still can't speak? Here's why 🗣️
+#languagelearning #learnlanguages #studytips #speaking #learnontiktok
+
+## speaking
+Nervous speaking in public? 3 fixes 🎤
+#publicspeaking #confidence #communication #tips #learnontiktok
+
+## windows
+Streaky windows? Stop doing this 🪟
+#cleaning #cleaninghacks #homehacks #diy #learnontiktok
+
+## fuel
+Wasting fuel without knowing it? ⛽
+#cartips #fuelsaving #driving #moneysaving #learnontiktok
+
+## inbox
+9,999 unread emails? Fix it today 📧
+#productivity #email #inboxzero #lifehacks #learnontiktok
+
+## sunscreen
+Sunscreen but still burned? Here's why ☀️
+#sunscreen #skincare #summer #healthtips #learnontiktok
+
+## eggs
+Rubbery scrambled eggs? It's the heat 🍳
+#eggs #cooking #foodhacks #breakfast #learnontiktok
+
+## slides
+Boring slides? Design isn't why 📊
+#presentation #powerpoint #productivity #worktips #learnontiktok
+
+## pushups
+Pushups not working? Fix your form 💪
+#pushups #fitness #homeworkout #calisthenics #learnontiktok
+
+## salary
+Never get a raise? You ask wrong 💰
+#salary #career #negotiation #moneytips #learnontiktok
+
+## grocery
+Grocery bill too high? 3 easy fixes 🛒
+#grocery #savemoney #budgeting #frugal #learnontiktok
+
