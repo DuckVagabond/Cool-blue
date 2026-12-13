@@ -149,8 +149,11 @@ def duck(ctx, x, y, s, mood, t, flip=False, gaze=(0.0, 0.0)):
     elif blink: ctx.new_path(); ctx.move_to(ex - 12, ey); ctx.line_to(ex + 12, ey); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
     else:
         if mood == 3: ctx.new_path(); ctx.arc(ex, ey, 20, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill_preserve(); ctx.set_line_width(5); ctx.set_source_rgba(*INK); ctx.stroke()
-        ctx.new_path(); ctx.arc(ex + (3 if mood == 3 else 0) + 5 * gaze[0], ey + 4 * gaze[1], 9 if mood != 3 else 6, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
-        if mood == 0: ctx.new_path(); ctx.move_to(ex - 20, ey - 8); ctx.line_to(ex + 18, ey - 26); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+        er = 9 if mood not in (0, 3) else (12 if mood == 0 else 6)
+        ctx.new_path(); ctx.arc(ex + (3 if mood == 3 else 0) + 5 * gaze[0], ey + 4 * gaze[1], er, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
+        if mood == 0:
+            ctx.new_path(); ctx.arc(ex + 4 + 5 * gaze[0], ey + 4 * gaze[1] - 4, 4, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+            ctx.new_path(); ctx.move_to(ex - 18, ey - 20); ctx.line_to(ex + 16, ey - 30); ctx.set_line_width(6); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
     if mood == 0:
         u = (t * 0.8) % 1; ctx.new_path(); ctx.move_to(hx - 36, hy - 60 + u * 30); ctx.curve_to(hx - 48, hy - 40 + u * 30, hx - 28, hy - 40 + u * 30, hx - 36, hy - 60 + u * 30); ctx.set_source_rgba(0.5, 0.8, 1, 1 - u); ctx.fill()
     ctx.restore()
@@ -334,6 +337,26 @@ def transition(ctx, lt, acc):
     u = lt / 0.3; ctx.save(); x = lerp(-300, W + 300, ease(u)); ctx.new_path(); ctx.move_to(x - 200, 0); ctx.line_to(x + 100, 0); ctx.line_to(x - 100, H); ctx.line_to(x - 400, H); ctx.close_path(); ctx.set_source_rgba(*acc[:3], 0.55 * (1 - u)); ctx.fill(); ctx.restore()
 
 # ---------------------------------------------------------------- video driver
+ANIM = ("num", "bar", "chart", "gauge", "ring", "wipe", "wave")
+def apply_sync(items, sync):
+    """sync: list of trigger words, one per item (None = keep fixed timing); animated items also start their motion on the word"""
+    out = []
+    for k, it in enumerate(items):
+        wd = sync[k] if sync and k < len(sync) else None
+        if wd:
+            o = dict(it[-1]) if isinstance(it[-1], dict) else {}
+            o["w"] = wd
+            if it[0] in ANIM: o.setdefault("w0", wd)
+            it = (tuple(it[:-1]) if isinstance(it[-1], dict) else tuple(it)) + (o,)
+        out.append(it)
+    return out
+
+def shots_items(spec):
+    sy = getattr(spec, "SYNC", None); out = []
+    for k, its in enumerate(spec.SHOTS):
+        out.append(None if its is None else apply_sync(its, sy[k] if sy else None))
+    return out
+
 def prep_items(items, words):
     """resolve word-triggered timings: {"w": "salt"} -> t = when the voice says that word (+caption offset); "w0"/"w1" likewise for t0/t1 spans"""
     def when(wd, nth=0):
@@ -344,11 +367,11 @@ def prep_items(items, words):
                 n += 1
         return None
     out = []
-    for it in items:
+    for idx_, it in enumerate(items):
         o = it[-1] if isinstance(it[-1], dict) else None
         if o and ("w" in o or "w0" in o or "w1" in o):
             o = dict(o)
-            if "w" in o:
+            if "w" in o and idx_ > 0:
                 t = when(o["w"], o.get("n", 0))
                 if t is not None: o["t"] = t
             if "w0" in o:
@@ -371,7 +394,7 @@ def auto_sfx(ids, spec=None, D=None):
         if spec is None:
             ev += {"hook": [(2.2, "buzz")], "m1": [(1.5, "buzz")], "m2": [(1.5, "buzz")], "m3": [(1.5, "buzz")], "f1": [(1.3, "ding")], "f2": [(1.3, "ding")], "f3": [(1.3, "ding")], "res": [(0.8, "ding")], "end": []}[k]
         else:
-            its = spec.SHOTS[idx] if spec.SHOTS[idx] is not None else spec.SHOTS[0]
+            ss_ = shots_items(spec); its = ss_[idx] if ss_[idx] is not None else ss_[0]
             if D:
                 try: its = prep_items(its, json.load(open(os.path.join(D, "vo.json")))[idx].get("words"))
                 except Exception: pass
@@ -394,16 +417,20 @@ def auto_sfx(ids, spec=None, D=None):
 def run(D, spec):
     shots, TOTAL = kit.load(D)
     assert len(shots) == 9, "ez videos need exactly 9 lines"
-    theme = spec.THEME; items = list(spec.SHOTS)
+    theme = spec.THEME; items = shots_items(spec)
     if items[8] is None: items[8] = items[0]
     items = [prep_items(its, shots[k].get("words")) for k, its in enumerate(items)]
+    if getattr(spec, "LOOP", True):
+        def _pre(it):
+            o = dict(it[-1]) if isinstance(it[-1], dict) else {}; o["t"] = -5; o.pop("w", None); return (tuple(it[:-1]) if isinstance(it[-1], dict) else tuple(it)) + (o,)
+        first = _pre(items[0][0]); items[0] = [first] + list(items[0][1:]); items[8] = [first]
     def frame(ctx, i, lt, fno=0, cover=False):
         s = shots[i]; kind = KINDS[i]; g = s["start"] + lt; good = kind in GOOD
         bg(ctx, theme, good, g, kind)
         z = 1.0 + 0.05 * max(0, 1 - lt / 0.2) ** 2
         ctx.save(); ctx.translate(W / 2, 950); ctx.scale(z, z); ctx.translate(-W / 2, -950)
         if kind in ("hook", "end"): ctx.save(); ctx.translate(0, 80)
-        for it in items[i]: draw_item(ctx, it, lt, g)
+        for it in items[i]: draw_item(ctx, it, 2.2 if cover else lt, g)
         if kind in ("hook", "end"): ctx.restore()
         mx, my, ms = getattr(spec, "MASCOT", (540, 1235, 1.15)); mood = spec.MOODS[i]
         yo = xo = 0.0
@@ -424,6 +451,9 @@ def run(D, spec):
                 text(ctx, spec.RESULT, 0, 3, 46, INK, stroke=(0, 0, 0, 0), sw=0, ink=False); ctx.restore()
         lab = spec.LABELS[i]
         if lab: label2(ctx, lab, 540, 330, "#1fa85a" if good else "#e8382f", lt - 1.0, getattr(spec, "LABEL_SIZE", 64), -0.03)
+        if kind == "end" and getattr(spec, "LOOP", True):
+            al = ease((lt - (s["dur"] - 1.0)) / 0.7)
+            if al > 0: kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], 3.0, 99, alpha=al)
         if kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
         if cover: return
         if kind not in ("res",): kit.hudbar(ctx, spec.HUD[0], lerp(spec.HUD[1][max(i - 1, 0)], spec.HUD[1][i], ease(lt / 1.0)))

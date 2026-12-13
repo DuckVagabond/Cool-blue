@@ -12,3 +12,5 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 7 | windows | Items appear exactly when the voice says the matching word (word-triggered timing) and SFX follow | Visuals were previously on fixed timers, not tied to the narration |
 | 8 | fuel | Duck's eyes follow the main object on screen; gauge primitive; word-triggered timing on all items | Mascot feels attentive, not static |
 | 7b | (all) | Hook titles auto-fit the screen width; first prop of each shot appears immediately (no empty stage) | Seen in windows review |
+| 9 | inbox | Duck sad face redrawn (it read as angry); cover thumbnails show props fully formed; first prop of a shot always appears immediately | Review of cover.png |
+| 10 | sunscreen | Seamless loop: the last frame now matches the first (title fades back in, hook prop pre-placed, same mood and HUD) | The old loop jumped from an empty stage to a full one |

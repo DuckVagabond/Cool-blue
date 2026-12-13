@@ -17,3 +17,13 @@ SHOTS = [
  [CUP, ("icon", "heart", 790, 640, 90, {"a": "pulse", "t": 0.7}), ("icon", "sun", 300, 640, 90, {"t": 0.5, "a": "spin"})],
  None,
 ]
+
+SYNC = [[None, 'coffee', 'bitter'],
+  [None, 'water', 'straight', 'boil'],
+  [None, 'beans', 'weeks', 'old'],
+  [None, 'too', 'fine'],
+  [None, 'thirty', 'seconds', 'pour'],
+  [None, 'fresh', 'grind', 'before'],
+  [None, 'coarser', 'difference'],
+  [None, 'smooth', 'morning'],
+  None]

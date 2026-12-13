@@ -49,8 +49,8 @@ def limb(ctx, pts, w, col):
         ctx.new_path(); ctx.move_to(*pts[0])
         for p in pts[1:]: ctx.line_to(*p)
         ctx.set_line_width(ww); ctx.set_source_rgba(*c); ctx.stroke()
-def bigtext(ctx, lines, lt, hold):
-    a = 1 - ease((lt - hold) / 0.4)
+def bigtext(ctx, lines, lt, hold, alpha=1.0):
+    a = (1 - ease((lt - hold) / 0.4)) * alpha
     if a <= 0: return
     ctx.save(); ctx.push_group()
     for j, (s, y, sz, col) in enumerate(lines):

@@ -16,3 +16,13 @@ SHOTS = [
  [("speech", "Nice to meet you!", 380, 640, 560, {}), ("speech", "Me too!", 730, 800, 380, {"t": 0.9, "col": "#c8f5dc"}), ("icon", "heart", 930, 560, 70, {"a": "pulse", "t": 1.2}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [[None, 'language', 'years', 'speak'],
+  [None, 'lists'],
+  [None, 'apps', 'never', 'speaking'],
+  [None, 'once', 'hours'],
+  [None, 'phrases', 'words'],
+  [None, 'talk', 'yourself'],
+  [None, 'every', 'day'],
+  [None, 'hold', 'real', 'conversation'],
+  None]

@@ -16,3 +16,14 @@ SHOTS = [
  [("icon", "slide", 540, 690, 200, {"a": "pulse"}), ("icon", "trophy", 840, 560, 90, {"a": "float", "t": 0.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'sleep'],
+  [None, 'text'],
+  [None, 'reading', 'loud', 'loud'],
+  [None, 'fonts'],
+  [None, 'idea', 'letters'],
+  [None, 'not', 'slide'],
+  [None, 'colors', 'font', 'font'],
+  [None, 'remember', 'talk'],
+  None]

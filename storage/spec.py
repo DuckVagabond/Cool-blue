@@ -17,3 +17,13 @@ SHOTS = [
  [PH([("30 GB free", "#2fcf6a"), ("Photos", "#2a86d1"), ("Apps", "#e8682f"), ("Videos", "#b04af0")]), ("icon", "heart", 880, 520, 80, {"a": "pulse", "t": 0.7}), ("burst", 540, 700, 260, {"t": 0.6})],
  None,
 ]
+
+SYNC = [[None],
+  [None, 'app', 'cache'],
+  [None, 'video', 'saved'],
+  [None, 'opened', 'months', 'months'],
+  [None, 'cache', 'apps'],
+  [None, 'photos', 'cloud', 'delete'],
+  [None, 'delete', 'apps', 'do', 'use', 'delete'],
+  [None, 'thirty', 'free'],
+  None]

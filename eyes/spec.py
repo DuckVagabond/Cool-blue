@@ -16,3 +16,13 @@ SHOTS = [
  [("icon", "eye", 540, 690, 170, {"a": "pulse"}), ("icon", "heart", 800, 560, 80, {"a": "pulse", "t": 0.7}), ("burst", 540, 690, 260, {"t": 0.6})],
  None,
 ]
+
+SYNC = [[None, 'evening', 'screen'],
+  [None, 'staring', 'blinking'],
+  [None, 'dark', 'bright', 'room'],
+  [None, 'your', 'screen', 'close', 'close'],
+  [None, 'seconds', 'look', 'seconds'],
+  [None, 'screen', 'brightness', 'room'],
+  [None, 'keep', 'screen', 'arm', 'away'],
+  [None, 'more', 'eyes'],
+  None]

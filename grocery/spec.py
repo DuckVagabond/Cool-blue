@@ -16,3 +16,14 @@ SHOTS = [
  [("num", 540, 690, 170, 90, 60, "$%d", "#7ee8a0", {"t0": 0.3, "t1": 1.6}), ("icon", "cart", 840, 560, 100, {"a": "float", "t": 0.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'overspend'],
+  [None, 'without', 'list'],
+  [None, 'hungry', 'hungry'],
+  [None, 'kilo'],
+  [None, 'have'],
+  [None, 'eat', 'shopping'],
+  [None, 'package'],
+  [None, 'much', 'lower'],
+  None]

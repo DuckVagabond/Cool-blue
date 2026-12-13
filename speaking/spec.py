@@ -16,3 +16,13 @@ SHOTS = [
  [("icon", "mic", 330, 700, 170, {"a": "float"}), ("icon", "heart", 740, 660, 100, {"a": "pulse", "t": 0.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [[None, 'shakes'],
+  [None, 'way', 'fast'],
+  [None, 'pause', 'um', 'um'],
+  [None, 'reading', 'notes'],
+  [None, 'breathe', 'start'],
+  [None, 'pause', 'confident'],
+  [None, 'key', 'points', 'room'],
+  [None, 'people', 'listen'],
+  None]

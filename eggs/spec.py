@@ -16,3 +16,14 @@ SHOTS = [
  [("stack", "egg", 330, 700, 100, 3, 120, 0, {"a": "pulse"}), ("icon", "heart", 800, 560, 80, {"a": "pulse", "t": 0.7}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'heat', 'rubbery'],
+  [None, 'hot', 'hot'],
+  [None, 'until', 'dry'],
+  [None, 'not', 'enough'],
+  [None, 'butter', 'butter'],
+  [None, 'off', 'wet'],
+  [None, 'whisk', 'gently'],
+  [None, 'soft', 'creamy'],
+  None]

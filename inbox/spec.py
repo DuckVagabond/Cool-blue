@@ -16,3 +16,14 @@ SHOTS = [
  [("icon", "inbox", 540, 680, 200, {"a": "pulse"}), ("num", 540, 900, 90, 9999, 12, "%d unread", "#7ee8a0", {"t0": 0.3, "t1": 1.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'inbox', 'thousands', 'emails'],
+  [None, 'every', 'minutes'],
+  [None, 'later', 'later'],
+  [None, 'unsubscribing'],
+  [None, 'times', 'times'],
+  [None, 'takes', 'minutes', 'two'],
+  [None, 'read'],
+  [None, 'nearly', 'empty'],
+  None]

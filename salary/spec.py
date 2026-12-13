@@ -16,3 +16,14 @@ SHOTS = [
  [("stack", "coin", 280, 700, 100, 3, 120, 0, {"a": "float"}), ("icon", "trophy", 800, 660, 130, {"a": "pulse", "t": 0.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'raise'],
+  [None, 'number', 'number'],
+  [None, 'proof', 'proof'],
+  [None, 'silence'],
+  [None, 'target'],
+  [None, 'results'],
+  [None, 'then', 'quiet', 'quiet'],
+  [None, 'bigger', 'paycheck'],
+  None]

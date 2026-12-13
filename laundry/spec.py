@@ -16,3 +16,13 @@ SHOTS = [
  [("icon", "tshirt", 540, 700, 210, {"a": "pulse"}), ("icon", "heart", 810, 590, 80, {"a": "pulse", "t": 0.7}), ("burst", 540, 700, 260, {"t": 0.6})],
  None,
 ]
+
+SYNC = [[None, 'clothes', 'smell'],
+  [None, 'packing', 'full'],
+  [None, 'way', 'soap', 'soap'],
+  [None, 'wet', 'clothes', 'inside'],
+  [None, 'three', 'full'],
+  [None, 'label', 'more'],
+  [None, 'dry', 'dry'],
+  [None, 'smells', 'fresh'],
+  None]

@@ -16,3 +16,14 @@ SHOTS = [
  [("icon", "trophy", 540, 680, 190, {"a": "pulse"}), ("num", 540, 900, 90, 5, 10, "%d reps", "#ffd23f", {"t0": 0.4, "t1": 1.6}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'hard'],
+  [None, 'wide'],
+  [None, 'sagging', 'floor'],
+  [None, 'down'],
+  [None, 'degrees'],
+  [None, 'core', 'line'],
+  [None, 'touches'],
+  [None, 'twice', 'many'],
+  None]

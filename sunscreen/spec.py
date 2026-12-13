@@ -16,3 +16,14 @@ SHOTS = [
  [("icon", "shield", 540, 690, 190, {"a": "pulse"}), ("icon", "sun", 270, 600, 100, {"a": "spin", "t": 0.5}), ("burst", 540, 700, 280, {"t": 0.6})],
  None,
 ]
+
+SYNC = [
+  [None, 'sunscreen', 'burned'],
+  [None, 'far', 'little'],
+  [None, 'once', 'forgetting'],
+  [None, 'feet'],
+  [None, 'two', 'neck'],
+  [None, 'two', 'swimming', 'swimming'],
+  [None, 'feet'],
+  [None, 'painful', 'sunburns'],
+  None]
