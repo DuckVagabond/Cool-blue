@@ -17,3 +17,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 11 | inbox | Captions auto-shrink to fit 960 px (long triples were clipping) | Seen on 'unsubscribe from everything' |
 | 12 | eggs, slides | Per-video palette/pattern + sync props; slides adds mic/speech primitives | Visual variety between videos |
 | 13 | overheat, water | Topics picked from the user's profile recording (phone/tech videos get the most views); props moved clear of the duck/gauge overlap | Battery video had 559 views, money/career 5–25 |
+| 14 | charger | NO_MASCOT mode: props scaled 1.3x and centered, no duck, for an A/B test against duck videos | See duck discussion in chat |

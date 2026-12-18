@@ -430,9 +430,12 @@ def run(D, spec):
         bg(ctx, theme, good, g, kind)
         z = 1.0 + 0.05 * max(0, 1 - lt / 0.2) ** 2
         ctx.save(); ctx.translate(W / 2, 950); ctx.scale(z, z); ctx.translate(-W / 2, -950)
+        nm = getattr(spec, "NO_MASCOT", False)
+        if nm: ctx.save(); ctx.translate(540, 830); ctx.scale(1.3, 1.3); ctx.translate(-540, -700)
         if kind in ("hook", "end"): ctx.save(); ctx.translate(0, 80)
         for it in items[i]: draw_item(ctx, it, 2.2 if cover else lt, g)
         if kind in ("hook", "end"): ctx.restore()
+        if nm: ctx.restore()
         mx, my, ms = getattr(spec, "MASCOT", (540, 1235, 1.15)); mood = spec.MOODS[i]
         yo = xo = 0.0
         if kind in GOOD and 1.3 < lt < 1.8: u = (lt - 1.3) / 0.5; yo = -70 * 4 * u * (1 - u)
@@ -441,7 +444,7 @@ def run(D, spec):
         for it_ in items[i]:
             f_ = focus_of(it_)
             if f_: gz = (clamp((f_[0] - mx) / 350.0, -1, 1), clamp((f_[1] - my) / 600.0, -1, 0.2)); break
-        duck(ctx, mx + xo, my + yo, ms, mood, g, False, gz)
+        if not nm: duck(ctx, mx + xo, my + yo, ms, mood, g, False, gz)
         if kind == "res": sparkles(ctx, g)
         ctx.restore()
         if kind == "res" and getattr(spec, "RESULT", None):

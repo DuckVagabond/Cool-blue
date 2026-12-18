@@ -68,3 +68,7 @@ Phone overheating? It's quietly killing your battery 🔥📱 3 mistakes, 3 fixe
 Dropped your phone in water? Don't put it in rice 💧📱 Do this instead. Follow for part 2!
 #phonetips #waterdamage #techtips #lifehacks #learnontiktok
 
+## charger (no duck, A/B test)
+Phone charging painfully slow? 3 mistakes you're making 🔌📱 Follow for part 2!
+#phonetips #charging #techtips #lifehacks #learnontiktok
+
