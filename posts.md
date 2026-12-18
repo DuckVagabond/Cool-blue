@@ -144,3 +144,7 @@ Phone getting slower every month? Do this 📱⚡ 3 mistakes, 3 fixes. Follow fo
 Got this text? Don't click the link 📩⚠️ 3 mistakes, 3 fixes. Follow for part 2!
 #scam #phishing #cybersecurity #phonetips #learnontiktok
 
+## notifs (dark neon)
+Phone buzzing all day? Fix it in a minute 🔕📱 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #focus #productivity #techtips #learnontiktok
+

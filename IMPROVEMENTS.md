@@ -28,3 +28,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 22 | thirsty | Same signs-and-tips format as busybrain on a safer topic; kitchen scene; 'not medical advice' in the closing line | Format follow-up |
 | 23 | tracking | Dark neon scene (magenta for mistakes, cyan for fixes) | Profile recording: dark videos 58-106 views vs bright 0-21 (confounded by recency; lostphone dark but 2) |
 | 24 | slowphone, scamtext | Two more dark, phone-first videos (neon and night bedroom) following the dark/phone pattern in the profile data | Phone + dark did best so far |
+| 25 | notifs | Dark neon phone video on notification overload, built on request while followers were flat | Unmeasured |
