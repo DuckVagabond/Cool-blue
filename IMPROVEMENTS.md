@@ -20,3 +20,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 14 | charger | NO_MASCOT mode: props scaled 1.3x and centered, no duck, for an A/B test against duck videos | See duck discussion in chat |
 | 15 | camera, data | Cuter duck (CUTE flag): big head, shiny eyes, blush, tuft | User request; compare against plain duck and no-duck |
 | 16 | cold, lostphone, cafe | Full-screen illustrated scenes (snowy night, city street, cafe), big hero phone, small duck in a corner | Test: the two best-performing videos (battery 560, robin 363) were scenes, not flat prop layouts |
+| 17 | diamonds, bedphone | Mine and bedroom scenes; diamonds uses the reference's curiosity hook ('X at the end!') with the reveal as the last payoff | Reference video had 50k views |

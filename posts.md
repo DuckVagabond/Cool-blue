@@ -92,3 +92,11 @@ Lose your phone, lose everything 📱 Set this up today, before it happens. Foll
 Using public Wi-Fi? Hackers love it ☕📶 Do this instead. Follow for part 2!
 #cybersecurity #publicwifi #phonetips #techtips #learnontiktok
 
+## diamonds (reference-style: curiosity hook, payoff at the end)
+Can't find diamonds in Minecraft? The best Y level is at the end ⛏️💎 Not affiliated with Mojang or Microsoft.
+#minecraft #minecrafttips #minecraftdiamonds #gaming #minecraftmemes
+
+## bedphone (scene)
+Scrolling in bed? Your phone is wrecking your sleep 😴📱 3 mistakes, 3 fixes. Follow for part 2!
+#sleep #phonetips #sleeptips #lifehacks #learnontiktok
+

@@ -121,6 +121,17 @@ def ic_pump(ctx, col):
     ctx.new_path(); ctx.move_to(0.6, -0.5); ctx.curve_to(1.1, -0.4, 1.0, 0.5, 0.9, 0.7); ctx.set_line_width(0.14); ctx.set_source_rgba(*INK); ctx.stroke()
 def ic_inbox(ctx, col):
     ctx.new_path(); rrect(ctx, -1, -0.8, 2, 1.6, 0.14); _fg(ctx, _vg("#ffffff", "#dfe5f2")); ctx.new_path(); ctx.move_to(-1, 0.1); ctx.line_to(-0.35, 0.1); ctx.line_to(-0.2, 0.45); ctx.line_to(0.2, 0.45); ctx.line_to(0.35, 0.1); ctx.line_to(1, 0.1); ctx.set_line_width(0.08); ctx.set_source_rgba(*INK); ctx.stroke()
+
+def ic_diamond(ctx, col):
+    ctx.new_path(); 
+    for k, (px, py) in enumerate([(-0.75, -0.25), (-0.4, -0.8), (0.4, -0.8), (0.75, -0.25), (0, 0.95)]): (ctx.move_to if k == 0 else ctx.line_to)(px, py)
+    ctx.close_path(); _fg(ctx, _vg("#c8fbff", "#1fc8e8"))
+    ctx.new_path(); ctx.move_to(-0.75, -0.25); ctx.line_to(0.75, -0.25); ctx.move_to(-0.4, -0.8); ctx.line_to(-0.2, -0.25); ctx.line_to(0, 0.95); ctx.move_to(0.4, -0.8); ctx.line_to(0.2, -0.25); ctx.line_to(0, 0.95); ctx.set_line_width(0.05); ctx.set_source_rgba(0.1, 0.4, 0.55, 0.8); ctx.stroke()
+def ic_pick(ctx, col):
+    ctx.new_path(); ctx.move_to(-0.7, 0.8); ctx.line_to(0.5, -0.5); ctx.set_line_width(0.22); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.new_path(); ctx.move_to(-0.7, 0.8); ctx.line_to(0.5, -0.5); ctx.set_line_width(0.12); ctx.set_source_rgba(*C("#8a5a30")); ctx.stroke()
+    ctx.new_path(); ctx.move_to(-0.2, -0.95); ctx.curve_to(0.6, -1.0, 1.1, -0.4, 1.0, 0.3); ctx.line_to(0.75, 0.15); ctx.curve_to(0.8, -0.3, 0.4, -0.65, -0.2, -0.65); ctx.close_path(); _fg(ctx, _vg("#9ee8f0", "#3aa8c0"))
+
 ICONS = {k[3:]: v for k, v in dict(globals()).items() if k.startswith("ic_")}
 
 def icon(ctx, name, x, y, size, rot=0.0, col=None):
@@ -257,7 +268,46 @@ def scene_cafe(ctx, good, g):
     for q in range(3):
         u = (g * 0.5 + q / 3.0) % 1; ctx.new_path(); ctx.move_to(cx - 18 + q * 18, cy - 100 - u * 90); ctx.curve_to(cx - 40 + q * 18, cy - 130 - u * 90, cx + 4 + q * 18, cy - 150 - u * 90, cx - 14 + q * 18, cy - 190 - u * 90); ctx.set_line_width(7); ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - u)); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
 
-SCENES = dict(cold=scene_cold, street=scene_street, cafe=scene_cafe)
+
+def scene_mine(ctx, good, g):
+    ctx.set_source(lingrad(0, 0, 0, 440, [(0, C("#ffcf8a" if good else "#7ec8ff")), (1, C("#fff0d0" if good else "#d8f0ff"))])); ctx.paint()
+    B = 90
+    for r in range(0, 17):
+        y = 440 + r * B
+        for c in range(0, 13):
+            x = c * B; v = _rng(r * 31 + c, 100) / 100.0
+            if r == 0: col = (0.30 + 0.06 * v, 0.62 + 0.08 * v, 0.22)
+            elif y < 780: col = (0.48 + 0.08 * v, 0.31 + 0.06 * v, 0.19)
+            elif y < 1250: col = (0.47 + 0.07 * v, 0.47 + 0.07 * v, 0.5 + 0.06 * v)
+            else: col = (0.22 + 0.05 * v, 0.22 + 0.05 * v, 0.28 + 0.05 * v)
+            ctx.new_path(); ctx.rectangle(x, y, B, B); ctx.set_source_rgba(*col, 1); ctx.fill()
+            ctx.new_path(); ctx.rectangle(x + 1, y + 1, B - 2, B - 2); ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(2); ctx.stroke()
+            if y >= 1500 and _rng(r * 7 + c * 13, 100) < 16:
+                for q in range(5):
+                    ctx.new_path(); ctx.rectangle(x + 12 + _rng(q + c, 50), y + 10 + _rng(q * 3 + r, 50), 14, 14); ctx.set_source_rgba(0.45, 0.95, 1.0, 0.95); ctx.fill()
+    if good:
+        ctx.new_path(); ctx.rectangle(0, 1530, 1080, B); ctx.set_source_rgba(0.06, 0.06, 0.1, 1); ctx.fill()
+    for lab, yy in (("Y 64", 575), ("Y 0", 1010), ("Y -59", 1545)):
+        text(ctx, lab, 100, yy, 36, (1, 1, 1, 1), stroke=INK, sw=8, ink=False)
+
+def scene_bedroom(ctx, good, g):
+    a, b = ("#7a5a4a", "#3a2a30") if good else ("#141638", "#0a0a1e")
+    ctx.set_source(lingrad(0, 0, 0, 1300, [(0, C(a)), (1, C(b))])); ctx.paint()
+    ctx.new_path(); rrect(ctx, 640, 110, 340, 300, 24); ctx.set_source(lingrad(0, 110, 0, 410, [(0, C("#ffd89a" if good else "#10204a")), (1, C("#fff0c8" if good else "#2a3a6a"))])); ctx.fill_preserve(); ctx.set_line_width(12); ctx.set_source_rgba(*C("#0a0810")); ctx.stroke()
+    ctx.new_path(); ctx.move_to(810, 110); ctx.line_to(810, 410); ctx.move_to(640, 260); ctx.line_to(980, 260); ctx.set_line_width(8); ctx.stroke()
+    if good:
+        ctx.new_path(); ctx.arc(730, 200, 46, 0, 6.3); ctx.set_source_rgba(1, 0.9, 0.4, 1); ctx.fill()
+        for k in range(12):
+            a0 = k * math.pi / 6 + g * 0.2; ctx.new_path(); ctx.move_to(730, 200); ctx.arc(730, 200, 150, a0, a0 + 0.12); ctx.close_path(); ctx.set_source_rgba(1, 0.95, 0.6, 0.18); ctx.fill()
+    else:
+        ctx.new_path(); ctx.arc(900, 190, 38, 0, 6.3); ctx.set_source_rgba(1, 0.97, 0.85, 1); ctx.fill(); ctx.new_path(); ctx.arc(914, 180, 34, 0, 6.3); ctx.set_source_rgba(*C("#10204a")); ctx.fill()
+        for i in range(10): ctx.new_path(); ctx.arc(660 + _rng(i, 150), 140 + _rng(i + 7, 100), 2.5, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 0.5 + 0.4 * math.sin(g * 3 + i)); ctx.fill()
+    ctx.set_source(lingrad(0, 1230, 0, 1920, [(0, C("#4a3a40" if good else "#1c1c34")), (1, C("#1a1420"))])); ctx.new_path(); ctx.rectangle(0, 1230, 1080, 690); ctx.fill()
+    ctx.new_path(); rrect(ctx, 70, 1090, 940, 420, 50); ctx.set_source(lingrad(0, 1090, 0, 1510, [(0, C("#e8d8c8" if good else "#6a6aa8")), (1, C("#b8a0a0" if good else "#3a3a70"))])); ctx.fill_preserve(); ctx.set_line_width(8); ctx.set_source_rgba(*INK); ctx.stroke()
+    ctx.new_path(); rrect(ctx, 110, 1030, 330, 150, 60); ctx.set_source_rgba(*C("#ffffff" if good else "#a8a8d8")); ctx.fill_preserve(); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
+    ctx.new_path(); rrect(ctx, 70, 1250, 940, 260, 40); ctx.set_source(lingrad(0, 1250, 0, 1510, [(0, C("#ff9a6a" if good else "#4a4a98")), (1, C("#d86a4a" if good else "#2a2a60"))])); ctx.fill_preserve(); ctx.set_line_width(8); ctx.set_source_rgba(*INK); ctx.stroke()
+
+SCENES = dict(bedroom=scene_bedroom, mine=scene_mine, cold=scene_cold, street=scene_street, cafe=scene_cafe)
 
 # ---------------------------------------------------------------- backgrounds
 def bg(ctx, theme, good, g, kind):
