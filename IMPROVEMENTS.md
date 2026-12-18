@@ -16,3 +16,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 10 | sunscreen | Seamless loop: the last frame now matches the first (title fades back in, hook prop pre-placed, same mood and HUD) | The old loop jumped from an empty stage to a full one |
 | 11 | inbox | Captions auto-shrink to fit 960 px (long triples were clipping) | Seen on 'unsubscribe from everything' |
 | 12 | eggs, slides | Per-video palette/pattern + sync props; slides adds mic/speech primitives | Visual variety between videos |
+| 13 | overheat, water | Topics picked from the user's profile recording (phone/tech videos get the most views); props moved clear of the duck/gauge overlap | Battery video had 559 views, money/career 5–25 |

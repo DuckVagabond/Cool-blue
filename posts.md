@@ -60,3 +60,11 @@ Never get a raise? You ask wrong 💰
 Grocery bill too high? 3 easy fixes 🛒
 #grocery #savemoney #budgeting #frugal #learnontiktok
 
+## overheat
+Phone overheating? It's quietly killing your battery 🔥📱 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #battery #techtips #lifehacks #learnontiktok
+
+## water
+Dropped your phone in water? Don't put it in rice 💧📱 Do this instead. Follow for part 2!
+#phonetips #waterdamage #techtips #lifehacks #learnontiktok
+
