@@ -128,3 +128,7 @@ Can't switch off on Friday? Do this before you leave 💡 3 mistakes, 3 fixes. F
 ADHD or just a busy brain? 3 common signs 🧠 Not a diagnosis. If this sounds like you, talk to a doctor. Follow for part 2!
 #adhd #adhdtiktok #mentalhealth #adhdawareness #learnontiktok
 
+## thirsty (signs + tips, kitchen scene)
+Always tired and cranky? You might be dehydrated 💧 3 signs, 3 tips. Not medical advice. Follow for part 2!
+#hydration #health #wellness #waterintake #learnontiktok
+
