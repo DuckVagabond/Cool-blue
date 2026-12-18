@@ -136,3 +136,11 @@ Always tired and cranky? You might be dehydrated 💧 3 signs, 3 tips. Not medic
 Your apps are tracking you 👁️📱 Turn these 3 things off. Follow for part 2!
 #privacy #phonetips #iphone #android #learnontiktok
 
+## slowphone (dark neon)
+Phone getting slower every month? Do this 📱⚡ 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #slowphone #techtips #iphone #learnontiktok
+
+## scamtext (dark bedroom)
+Got this text? Don't click the link 📩⚠️ 3 mistakes, 3 fixes. Follow for part 2!
+#scam #phishing #cybersecurity #phonetips #learnontiktok
+

@@ -27,3 +27,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 21 | busybrain | New living-room scene; SIGN/TIP badges instead of MISTAKE/FIX; framed as signs + a visit-a-doctor tip, with 'not a diagnosis' on screen, instead of 'proof you have ADHD' | A video cannot diagnose anyone; the original framing was misleading |
 | 22 | thirsty | Same signs-and-tips format as busybrain on a safer topic; kitchen scene; 'not medical advice' in the closing line | Format follow-up |
 | 23 | tracking | Dark neon scene (magenta for mistakes, cyan for fixes) | Profile recording: dark videos 58-106 views vs bright 0-21 (confounded by recency; lostphone dark but 2) |
+| 24 | slowphone, scamtext | Two more dark, phone-first videos (neon and night bedroom) following the dark/phone pattern in the profile data | Phone + dark did best so far |
