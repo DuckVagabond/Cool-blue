@@ -80,3 +80,15 @@ Blurry phone photos? 3 reasons, 3 fixes 📸 Start with the lens. Follow for par
 Mobile data gone in days? Here's why 📶 Fix it in 3 steps. Follow for part 2!
 #phonetips #mobiledata #techtips #lifehacks #learnontiktok
 
+## cold (scene)
+Phone dies in the cold at 30%? Here's why ❄️📱 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #battery #winter #techtips #learnontiktok
+
+## lostphone (scene)
+Lose your phone, lose everything 📱 Set this up today, before it happens. Follow for part 2!
+#phonetips #security #findmyphone #techtips #learnontiktok
+
+## cafe (scene)
+Using public Wi-Fi? Hackers love it ☕📶 Do this instead. Follow for part 2!
+#cybersecurity #publicwifi #phonetips #techtips #learnontiktok
+

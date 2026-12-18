@@ -200,8 +200,68 @@ def duck_cute(ctx, x, y, s, mood, t, flip=False, gaze=(0.0, 0.0)):
         u = (t * 0.8) % 1; ctx.new_path(); ctx.arc(hx - 62, hy + 40 + u * 40, 9, 0, 6.3); ctx.set_source_rgba(0.5, 0.8, 1, 1 - u); ctx.fill()
     ctx.restore()
 
+# ---------------------------------------------------------------- full-screen scenes
+def _rng(i, m): return ((i * 7919 + 13) * 104729) % m
+
+def scene_cold(ctx, good, g):
+    top, mid = ("#1a1038", "#ff9a5a") if good else ("#0a1230", "#2a3a6a")
+    ctx.set_source(lingrad(0, 0, 0, 1250, [(0, C(top)), (1, C(mid))])); ctx.paint()
+    for i in range(70):
+        ctx.new_path(); ctx.arc(_rng(i, 1080), 60 + _rng(i + 99, 700), 1.5 + i % 3, 0, 6.3); ctx.set_source_rgba(1, 1, 1, (0.35 + 0.3 * math.sin(g * 2 + i)) * (0.4 if good else 1)); ctx.fill()
+    mx, my = 850, 270
+    gr = cairo.RadialGradient(mx, my, 20, mx, my, 330); gr.add_color_stop_rgba(0, 1, 0.95, 0.8, 0.5); gr.add_color_stop_rgba(1, 1, 0.95, 0.8, 0); ctx.new_path(); ctx.arc(mx, my, 330, 0, 6.3); ctx.set_source(gr); ctx.fill()
+    ctx.new_path(); ctx.arc(mx, my, 68, 0, 6.3); ctx.set_source_rgba(1, 0.97, 0.88, 1); ctx.fill()
+    for col, base, pts in (("#3a4a7a" if not good else "#8a6a8a", 1150, [(-50, 0), (260, -330), (520, -60), (800, -380), (1130, -40)]), ("#c8d8f0" if not good else "#ffd8b0", 1250, [(-50, -40), (200, -200), (460, -30), (760, -230), (1130, -60)])):
+        ctx.new_path(); ctx.move_to(-50, 1400)
+        for px, py in pts: ctx.line_to(px, base + py)
+        ctx.line_to(1130, 1400); ctx.close_path(); ctx.set_source_rgba(*C(col)); ctx.fill()
+    ctx.set_source(lingrad(0, 1250, 0, 1920, [(0, C("#e8f0ff" if not good else "#ffe4c8")), (1, C("#6a7aa0" if not good else "#a06a60"))])); ctx.new_path(); ctx.move_to(0, 1280)
+    for x in range(0, 1161, 40): ctx.line_to(x, 1270 + 18 * math.sin(x * 0.008))
+    ctx.line_to(1080, 1920); ctx.line_to(0, 1920); ctx.close_path(); ctx.fill()
+    for i in range(70):
+        x = (_rng(i, 1100) + 25 * math.sin(g * 1.3 + i)) % 1080; y = (_rng(i + 5, 1920) + g * (70 + i % 7 * 14)) % 1920
+        ctx.new_path(); ctx.arc(x, y, 3 + i % 4, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 0.75); ctx.fill()
+
+def scene_street(ctx, good, g):
+    top, mid = ("#3a3a7a", "#ffb36a") if good else ("#05060f", "#1a2040")
+    ctx.set_source(lingrad(0, 0, 0, 1300, [(0, C(top)), (1, C(mid))])); ctx.paint()
+    for layer, (col, hmin, hmax, off) in enumerate((("#161a30" if not good else "#3a3050", 380, 720, 0), ("#0a0c1a" if not good else "#241c38", 240, 520, 37))):
+        x = -30 + off % 20
+        i = 0
+        while x < 1100:
+            w = 90 + _rng(i + layer * 31, 90); h = hmin + _rng(i * 3 + layer, hmax - hmin)
+            ctx.new_path(); ctx.rectangle(x, 1250 - h, w, h); ctx.set_source_rgba(*C(col)); ctx.fill()
+            for wy in range(int(1250 - h + 24), 1220, 46):
+                for wx in range(int(x + 14), int(x + w - 20), 34):
+                    if _rng(wx + wy + layer, 100) < (14 if layer else 10): ctx.new_path(); ctx.rectangle(wx, wy, 16, 22); ctx.set_source_rgba(1, 0.85, 0.4, 0.55 if not good else 0.35); ctx.fill()
+            x += w + 6; i += 1
+    ctx.set_source(lingrad(0, 1250, 0, 1920, [(0, C("#1c2038" if not good else "#4a3a5a")), (1, C("#080a14" if not good else "#241a30"))])); ctx.new_path(); ctx.rectangle(0, 1250, 1080, 700); ctx.fill()
+    lx, ly = 140, 1250
+    cone = cairo.RadialGradient(lx + 60, ly + 40, 10, lx + 60, ly + 40, 700); cone.add_color_stop_rgba(0, 1, 0.9, 0.5, 0.35); cone.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+    ctx.new_path(); ctx.move_to(lx + 40, 560); ctx.line_to(-100, 1920); ctx.line_to(700, 1920); ctx.line_to(lx + 80, 560); ctx.close_path(); ctx.set_source(cone); ctx.fill()
+    ctx.new_path(); ctx.rectangle(lx, 560, 20, 700); ctx.set_source_rgba(*C("#0a0c14")); ctx.fill(); ctx.new_path(); ctx.rectangle(lx, 560, 110, 16); ctx.fill()
+    ctx.new_path(); ctx.arc(lx + 100, 585, 20, 0, 6.3); ctx.set_source_rgba(1, 0.92, 0.6, 0.95); ctx.fill()
+
+def scene_cafe(ctx, good, g):
+    a, b = ("#6a4a2e", "#3a2418") if good else ("#3a1a28", "#1a0c14")
+    ctx.set_source(lingrad(0, 0, 0, 1250, [(0, C(a)), (1, C(b))])); ctx.paint()
+    ctx.new_path(); rrect(ctx, 120, 160, 840, 760, 30); ctx.set_source(lingrad(0, 160, 0, 920, [(0, C("#2a3a5a" if not good else "#7ab8e8")), (1, C("#10182a" if not good else "#c8e8ff"))])); ctx.fill_preserve(); ctx.set_line_width(14); ctx.set_source_rgba(*C("#1a0e08")); ctx.stroke()
+    for i in range(16):
+        x = 140 + (_rng(i, 800) + g * (8 + i % 4 * 3)) % 800; y = 200 + _rng(i + 40, 700); r = 30 + i % 5 * 14
+        col = [(1, 0.4, 0.4), (1, 0.8, 0.3), (0.5, 0.8, 1), (1, 0.6, 0.9)][i % 4] if not good else [(1, 0.9, 0.5), (1, 0.8, 0.4), (0.8, 1, 0.8), (1, 1, 1)][i % 4]
+        ctx.new_path(); ctx.arc(x, y, r, 0, 6.3); ctx.set_source_rgba(*col, 0.22); ctx.fill()
+    ctx.set_source(lingrad(0, 1210, 0, 1920, [(0, C("#8a5a38" if good else "#5a3a30")), (1, C("#3a2014"))])); ctx.new_path(); ctx.rectangle(0, 1210, 1080, 710); ctx.fill()
+    for k in range(1, 6): ctx.new_path(); ctx.move_to(0, 1210 + k * k * 24); ctx.line_to(1080, 1210 + k * k * 24); ctx.set_line_width(4); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.stroke()
+    cx, cy = 880, 1180
+    ctx.new_path(); ctx.move_to(cx - 60, cy - 90); ctx.line_to(cx + 60, cy - 90); ctx.line_to(cx + 44, cy + 28); ctx.line_to(cx - 44, cy + 28); ctx.close_path(); ctx.set_source_rgba(*C("#f4f0e8")); ctx.fill_preserve(); ctx.set_line_width(6); ctx.set_source_rgba(*INK); ctx.stroke()
+    for q in range(3):
+        u = (g * 0.5 + q / 3.0) % 1; ctx.new_path(); ctx.move_to(cx - 18 + q * 18, cy - 100 - u * 90); ctx.curve_to(cx - 40 + q * 18, cy - 130 - u * 90, cx + 4 + q * 18, cy - 150 - u * 90, cx - 14 + q * 18, cy - 190 - u * 90); ctx.set_line_width(7); ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - u)); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+
+SCENES = dict(cold=scene_cold, street=scene_street, cafe=scene_cafe)
+
 # ---------------------------------------------------------------- backgrounds
 def bg(ctx, theme, good, g, kind):
+    if theme.get("scene"): SCENES[theme["scene"]](ctx, good, g); return
     a, b = theme["good"] if good else theme["bad"]
     ctx.set_source(lingrad(0, 0, 0, H, [(0, C(a)), (1, C(b))])); ctx.paint()
     pat = theme.get("pattern", "dots"); acc = C(theme.get("accent", "#ffd23f"))

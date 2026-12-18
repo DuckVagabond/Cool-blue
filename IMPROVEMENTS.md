@@ -19,3 +19,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 13 | overheat, water | Topics picked from the user's profile recording (phone/tech videos get the most views); props moved clear of the duck/gauge overlap | Battery video had 559 views, money/career 5–25 |
 | 14 | charger | NO_MASCOT mode: props scaled 1.3x and centered, no duck, for an A/B test against duck videos | See duck discussion in chat |
 | 15 | camera, data | Cuter duck (CUTE flag): big head, shiny eyes, blush, tuft | User request; compare against plain duck and no-duck |
+| 16 | cold, lostphone, cafe | Full-screen illustrated scenes (snowy night, city street, cafe), big hero phone, small duck in a corner | Test: the two best-performing videos (battery 560, robin 363) were scenes, not flat prop layouts |
