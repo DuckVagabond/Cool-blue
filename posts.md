@@ -148,3 +148,7 @@ Got this text? Don't click the link 📩⚠️ 3 mistakes, 3 fixes. Follow for p
 Phone buzzing all day? Fix it in a minute 🔕📱 3 mistakes, 3 fixes. Follow for part 2!
 #phonetips #focus #productivity #techtips #learnontiktok
 
+## batterydrain (dark bedroom)
+Battery dead by noon? Do this 🔋📱 3 mistakes, 3 fixes. Follow for part 2!
+#battery #phonetips #iphone #android #learnontiktok
+
