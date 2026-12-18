@@ -164,3 +164,11 @@ Is your phone hacked? Check these 3 signs 🔐📱 Not a guarantee, just a quick
 No diamonds in Minecraft? The best level is at the end ⛏️💎 Not affiliated with Mojang or Microsoft.
 #minecraft #minecrafttips #minecraftdiamonds #gaming #minecraftmemes
 
+## netherite (Minecraft, neon Nether-style)
+No netherite in Minecraft? The best level is at the end ⛏️🔥 Not affiliated with Mojang or Microsoft.
+#minecraft #minecrafttips #netherite #gaming #minecraftmemes
+
+## earbuds (dark neon)
+Earbuds sound muffled? Do this 🎧✨ 3 mistakes, 3 fixes. Follow for part 2!
+#earbuds #airpods #techtips #phonetips #learnontiktok
+
