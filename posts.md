@@ -160,3 +160,7 @@ Phone charging so slowly? Try this 🔌📱 3 mistakes, 3 fixes. Follow for part
 Is your phone hacked? Check these 3 signs 🔐📱 Not a guarantee, just a quick check. Follow for part 2!
 #cybersecurity #phonetips #privacy #techtips #learnontiktok
 
+## diamonds2 (tighter Minecraft cut, 20.6 s)
+No diamonds in Minecraft? The best level is at the end ⛏️💎 Not affiliated with Mojang or Microsoft.
+#minecraft #minecrafttips #minecraftdiamonds #gaming #minecraftmemes
+
