@@ -370,7 +370,20 @@ def scene_park(ctx, good, g):
             ctx.new_path(); ctx.arc(tx + dx * s, ty + dy * s, r * s, 0, 6.3); ctx.set_source_rgba(*C("#2f9a40" if good else "#4a8a56")); ctx.fill()
     ctx.new_path(); ctx.move_to(380, 1920); ctx.line_to(520, 1180); ctx.line_to(620, 1180); ctx.line_to(820, 1920); ctx.close_path(); ctx.set_source_rgba(*C("#e8d4a8" if good else "#cdbf9f")); ctx.fill()
 
-SCENES = dict(park=scene_park, kitchen=scene_kitchen, desk=scene_desk, bedroom=scene_bedroom, mine=scene_mine, cold=scene_cold, street=scene_street, cafe=scene_cafe)
+def scene_living(ctx, good, g):
+    a, b = ("#ffe8c8", "#f0c898") if good else ("#e8dccb", "#cdbfa8")
+    ctx.set_source(lingrad(0, 0, 0, 1300, [(0, C(a)), (1, C(b))])); ctx.paint()
+    ctx.new_path(); rrect(ctx, 80, 90, 420, 270, 20); ctx.set_source(lingrad(0, 90, 0, 360, [(0, C("#7ac8ff" if good else "#a8c8e0")), (1, C("#e0f4ff" if good else "#e4eef4"))])); ctx.fill_preserve(); ctx.set_line_width(12); ctx.set_source_rgba(*C("#5a3a22")); ctx.stroke()
+    ctx.new_path(); ctx.move_to(290, 90); ctx.line_to(290, 360); ctx.move_to(80, 225); ctx.line_to(500, 225); ctx.set_line_width(8); ctx.stroke()
+    _daylight(ctx, good, 90, 360, 480, 1500)
+    ctx.new_path(); rrect(ctx, 640, 150, 300, 220, 14); ctx.set_source_rgba(*C("#f6e8d0")); ctx.fill_preserve(); ctx.set_line_width(10); ctx.set_source_rgba(*C("#7a5230")); ctx.stroke()
+    ctx.new_path(); ctx.move_to(670, 330); ctx.curve_to(740, 230, 820, 290, 910, 200); ctx.set_line_width(10); ctx.set_source_rgba(*C("#4a9a6a")); ctx.stroke()
+    ctx.set_source(lingrad(0, 1240, 0, 1920, [(0, C("#b8865a" if good else "#9a7a5a")), (1, C("#6a4a30"))])); ctx.new_path(); ctx.rectangle(0, 1240, 1080, 680); ctx.fill()
+    ctx.new_path(); rrect(ctx, 60, 1000, 960, 360, 60); ctx.set_source(lingrad(0, 1000, 0, 1360, [(0, C("#5a8ac8" if good else "#6a86a8")), (1, C("#3a5a98" if good else "#4a627f"))])); ctx.fill_preserve(); ctx.set_line_width(8); ctx.set_source_rgba(*INK); ctx.stroke()
+    for cx in (290, 700):
+        ctx.new_path(); rrect(ctx, cx - 160, 1180, 320, 190, 40); ctx.set_source_rgba(*C("#6a9ad8" if good else "#7a96b8")); ctx.fill_preserve(); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
+
+SCENES = dict(living=scene_living, park=scene_park, kitchen=scene_kitchen, desk=scene_desk, bedroom=scene_bedroom, mine=scene_mine, cold=scene_cold, street=scene_street, cafe=scene_cafe)
 
 # ---------------------------------------------------------------- backgrounds
 def bg(ctx, theme, good, g, kind):
@@ -676,7 +689,7 @@ def run(D, spec):
         if kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
         if cover: return
         if kind not in ("res",): kit.hudbar(ctx, spec.HUD[0], lerp(spec.HUD[1][max(i - 1, 0)], spec.HUD[1][i], ease(lt / 1.0)))
-        badges = {s_["id"]: v for s_, v in zip(shots, [None, ("MISTAKE 1", 0), ("MISTAKE 2", 0), ("MISTAKE 3", 0), ("FIX 1", 1), ("FIX 2", 1), ("FIX 3", 1), ("WEEKS LATER", 1), None]) if v}
+        badges = {s_["id"]: v for s_, v in zip(shots, [None] + [(t_, 0 if q_ < 3 else 1) for q_, t_ in enumerate(getattr(spec, "BADGES", ["MISTAKE 1", "MISTAKE 2", "MISTAKE 3", "FIX 1", "FIX 2", "FIX 3", "WEEKS LATER"]))] + [None]) if v}
         if FEATURES["trans"]: transition(ctx, lt, C(theme.get("accent", "#ffd23f")))
         kit.overlay(ctx, shots, i, lt, fno, TOTAL, badges, cap_y=1500)
     return shots, TOTAL, frame

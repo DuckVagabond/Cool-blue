@@ -124,3 +124,7 @@ Weekend gone too fast? It's Friday, so listen 🌳☀️ 3 mistakes, 3 fixes. Fo
 Can't switch off on Friday? Do this before you leave 💡 3 mistakes, 3 fixes. Follow for part 2!
 #friday #productivity #worklifebalance #worktips #learnontiktok
 
+## busybrain (ADHD-themed, living room scene)
+ADHD or just a busy brain? 3 common signs 🧠 Not a diagnosis. If this sounds like you, talk to a doctor. Follow for part 2!
+#adhd #adhdtiktok #mentalhealth #adhdawareness #learnontiktok
+

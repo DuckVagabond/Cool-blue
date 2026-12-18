@@ -24,3 +24,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 18 | cantsleep, snooze | Reused the bedroom scene from the bed-scroll video (which got a lot of views quickly) with relatable night/morning habits | Repeat what worked; watch for audience fatigue on the same scene |
 | 19 | fridge, focus | New daylight scenes (kitchen, office desk); the mistake state is a dull daylight, the fix state a sunny shaft of light; duck moved off props | User request: different scene, more daylight |
 | 20 | weekend, shutdown | Friday-themed pair; new park daylight scene; desk window shortened so the title sits on the wall | User: focus is a good video for Fridays |
+| 21 | busybrain | New living-room scene; SIGN/TIP badges instead of MISTAKE/FIX; framed as signs + a visit-a-doctor tip, with 'not a diagnosis' on screen, instead of 'proof you have ADHD' | A video cannot diagnose anyone; the original framing was misleading |
