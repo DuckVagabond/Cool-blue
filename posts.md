@@ -72,3 +72,11 @@ Dropped your phone in water? Don't put it in rice 💧📱 Do this instead. Foll
 Phone charging painfully slow? 3 mistakes you're making 🔌📱 Follow for part 2!
 #phonetips #charging #techtips #lifehacks #learnontiktok
 
+## camera (cute duck)
+Blurry phone photos? 3 reasons, 3 fixes 📸 Start with the lens. Follow for part 2!
+#phonetips #photography #iphone #android #learnontiktok
+
+## data (cute duck)
+Mobile data gone in days? Here's why 📶 Fix it in 3 steps. Follow for part 2!
+#phonetips #mobiledata #techtips #lifehacks #learnontiktok
+

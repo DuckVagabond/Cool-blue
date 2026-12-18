@@ -18,3 +18,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 12 | eggs, slides | Per-video palette/pattern + sync props; slides adds mic/speech primitives | Visual variety between videos |
 | 13 | overheat, water | Topics picked from the user's profile recording (phone/tech videos get the most views); props moved clear of the duck/gauge overlap | Battery video had 559 views, money/career 5–25 |
 | 14 | charger | NO_MASCOT mode: props scaled 1.3x and centered, no duck, for an A/B test against duck videos | See duck discussion in chat |
+| 15 | camera, data | Cuter duck (CUTE flag): big head, shiny eyes, blush, tuft | User request; compare against plain duck and no-duck |

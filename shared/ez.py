@@ -158,6 +158,48 @@ def duck(ctx, x, y, s, mood, t, flip=False, gaze=(0.0, 0.0)):
         u = (t * 0.8) % 1; ctx.new_path(); ctx.move_to(hx - 36, hy - 60 + u * 30); ctx.curve_to(hx - 48, hy - 40 + u * 30, hx - 28, hy - 40 + u * 30, hx - 36, hy - 60 + u * 30); ctx.set_source_rgba(0.5, 0.8, 1, 1 - u); ctx.fill()
     ctx.restore()
 
+def duck_cute(ctx, x, y, s, mood, t, flip=False, gaze=(0.0, 0.0)):
+    """Chibi duck: big round head, tiny body, big shiny eyes, blush, hair tuft. mood: 0 sad, 1 neutral, 2 happy, 3 shocked"""
+    bob = 6 * math.sin(t * 3.2); sq = 1 + 0.035 * math.sin(t * 6.0)
+    ctx.save(); ctx.translate(x, y + bob); ctx.scale(s * (-1 if flip else 1), s * sq)
+    shadow(ctx, 0, 140, 120, 16, 0.3)
+    for fx in (-38, 38):
+        ctx.new_path(); ctx.save(); ctx.translate(fx, 122); ctx.scale(1.0, 0.45); ctx.arc(0, 0, 32, 0, 6.3); ctx.restore(); fill_grad(ctx, C("#ff9a2e"), 6)
+    # tail tuft + body
+    ctx.new_path(); ctx.move_to(-100, 20); ctx.line_to(-150, -10); ctx.line_to(-105, 65); ctx.close_path(); fill_grad(ctx, C("#ffd23f"), 6)
+    ctx.new_path(); ctx.save(); ctx.scale(1.18, 1.0); ctx.arc(0, 45, 86, 0, 6.3); ctx.restore(); fill_grad(ctx, lingrad(0, -40, 0, 130, [(0, C("#ffe680")), (1, C("#ffc21a"))]), 7)
+    ctx.new_path(); ctx.save(); ctx.translate(-72 if mood != 2 else -78, 45 - (18 if mood == 2 else 0)); ctx.rotate(-0.5 + 0.3 * math.sin(t * 6) * (1 if mood == 2 else 0.2)); ctx.scale(0.55, 1.0); ctx.arc(0, 0, 44, 0, 6.3); ctx.restore(); fill_grad(ctx, C("#ffcf40"), 5)
+    hx, hy = 0, -72 + (8 if mood == 0 else 0)
+    ctx.new_path(); ctx.save(); ctx.translate(hx, hy); ctx.scale(1.12, 1.0); ctx.arc(0, 0, 104, 0, 6.3); ctx.restore(); fill_grad(ctx, lingrad(0, hy - 104, 0, hy + 104, [(0, C("#fff3a8")), (1, C("#ffd23f"))]), 7)
+    # hair tuft
+    for dx, dr in ((-10, -0.5), (6, 0.1), (22, 0.6)):
+        ctx.new_path(); ctx.save(); ctx.translate(hx + dx, hy - 100); ctx.rotate(dr); ctx.move_to(-9, 4); ctx.curve_to(-6, -30, 4, -36, 12, -34); ctx.curve_to(8, -20, 9, -8, 9, 4); ctx.close_path(); ctx.restore(); fill_grad(ctx, C("#ffe27a"), 5)
+    # blush
+    for bx in (-72, 72): ctx.new_path(); ctx.arc(hx + bx, hy + 34, 17, 0, 6.3); ctx.set_source_rgba(1, 0.45, 0.5, 0.6); ctx.fill()
+    # eyes
+    blink = (t % 3.4) > 3.28
+    for ex in (-42, 42):
+        cx, cy = hx + ex, hy + 2
+        if mood == 2 or blink:
+            ctx.new_path(); ctx.arc(cx, cy + 10, 18, math.pi + 0.35, 2 * math.pi - 0.35); ctx.set_line_width(8); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke(); continue
+        if mood == 3: ctx.new_path(); ctx.arc(cx, cy, 27, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill_preserve(); ctx.set_line_width(5); ctx.set_source_rgba(*INK); ctx.stroke()
+        r = 13 if mood == 3 else 22
+        px, py = cx + 5 * gaze[0], cy + 4 * gaze[1] + (6 if mood == 0 else 0)
+        ctx.new_path(); ctx.arc(px, py, r, 0, 6.3); ctx.set_source_rgba(*INK); ctx.fill()
+        if mood != 3:
+            ctx.new_path(); ctx.arc(px + 7, py - 8, 8, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+            ctx.new_path(); ctx.arc(px - 7, py + 8, 4, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
+        if mood == 0:
+            sgn = -1 if ex < 0 else 1
+            ctx.new_path(); ctx.move_to(cx - sgn * 26, cy - 36 + 0); ctx.line_to(cx + sgn * 20, cy - 24 - 6 * 0); ctx.set_line_width(6); ctx.set_source_rgba(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    # beak
+    by = hy + 40
+    ctx.new_path(); ctx.save(); ctx.translate(hx, by); ctx.scale(1, 0.62 if mood != 3 else 0.95); ctx.arc(0, 0, 34 if mood != 3 else 22, 0, 6.3); ctx.restore(); fill_grad(ctx, lingrad(0, by - 20, 0, by + 20, [(0, C("#ffb04a")), (1, C("#ff8a1e"))]), 6)
+    if mood == 2: ctx.new_path(); ctx.arc(hx, by + 2, 12, 0.2, math.pi - 0.2); ctx.set_line_width(5); ctx.set_source_rgba(*INK); ctx.stroke()
+    if mood == 0:
+        u = (t * 0.8) % 1; ctx.new_path(); ctx.arc(hx - 62, hy + 40 + u * 40, 9, 0, 6.3); ctx.set_source_rgba(0.5, 0.8, 1, 1 - u); ctx.fill()
+    ctx.restore()
+
 # ---------------------------------------------------------------- backgrounds
 def bg(ctx, theme, good, g, kind):
     a, b = theme["good"] if good else theme["bad"]
@@ -444,7 +486,7 @@ def run(D, spec):
         for it_ in items[i]:
             f_ = focus_of(it_)
             if f_: gz = (clamp((f_[0] - mx) / 350.0, -1, 1), clamp((f_[1] - my) / 600.0, -1, 0.2)); break
-        if not nm: duck(ctx, mx + xo, my + yo, ms, mood, g, False, gz)
+        if not nm: (duck_cute if getattr(spec, "CUTE", False) else duck)(ctx, mx + xo, my + yo, ms, mood, g, False, gz)
         if kind == "res": sparkles(ctx, g)
         ctx.restore()
         if kind == "res" and getattr(spec, "RESULT", None):
