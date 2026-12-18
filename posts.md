@@ -100,3 +100,11 @@ Can't find diamonds in Minecraft? The best Y level is at the end ⛏️💎 Not 
 Scrolling in bed? Your phone is wrecking your sleep 😴📱 3 mistakes, 3 fixes. Follow for part 2!
 #sleep #phonetips #sleeptips #lifehacks #learnontiktok
 
+## cantsleep (bedroom scene)
+Can't fall asleep at night? You're doing this wrong 😴🌙 3 mistakes, 3 fixes. Follow for part 2!
+#sleep #sleeptips #insomnia #healthtips #learnontiktok
+
+## snooze (bedroom scene)
+Hit snooze every morning? That's why you're so tired ⏰ Try this instead. Follow for part 2!
+#morningroutine #sleep #energy #lifehacks #learnontiktok
+
