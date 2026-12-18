@@ -23,3 +23,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 17 | diamonds, bedphone | Mine and bedroom scenes; diamonds uses the reference's curiosity hook ('X at the end!') with the reveal as the last payoff | Reference video had 50k views |
 | 18 | cantsleep, snooze | Reused the bedroom scene from the bed-scroll video (which got a lot of views quickly) with relatable night/morning habits | Repeat what worked; watch for audience fatigue on the same scene |
 | 19 | fridge, focus | New daylight scenes (kitchen, office desk); the mistake state is a dull daylight, the fix state a sunny shaft of light; duck moved off props | User request: different scene, more daylight |
+| 20 | weekend, shutdown | Friday-themed pair; new park daylight scene; desk window shortened so the title sits on the wall | User: focus is a good video for Fridays |

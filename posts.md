@@ -116,3 +116,11 @@ Food spoiling too fast? Check your fridge 🧊🍎 3 mistakes, 3 fixes. Follow f
 Can't focus while working? Fix your desk 💡 3 mistakes, 3 fixes. Follow for part 2!
 #focus #productivity #worktips #deskssetup #learnontiktok
 
+## weekend (Friday, park scene)
+Weekend gone too fast? It's Friday, so listen 🌳☀️ 3 mistakes, 3 fixes. Follow for part 2!
+#friday #weekend #lifehacks #selfcare #learnontiktok
+
+## shutdown (Friday, desk scene)
+Can't switch off on Friday? Do this before you leave 💡 3 mistakes, 3 fixes. Follow for part 2!
+#friday #productivity #worklifebalance #worktips #learnontiktok
+
