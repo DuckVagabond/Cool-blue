@@ -172,3 +172,11 @@ No netherite in Minecraft? The best level is at the end ⛏️🔥 Not affiliate
 Earbuds sound muffled? Do this 🎧✨ 3 mistakes, 3 fixes. Follow for part 2!
 #earbuds #airpods #techtips #phonetips #learnontiktok
 
+## screentime (dark neon)
+Screen time over 6 hours? Do this 📱⏳ 3 mistakes, 3 fixes. Follow for part 2!
+#screentime #phoneaddiction #productivity #phonetips #learnontiktok
+
+## backup (dark bedroom)
+Lose your phone, lose your photos? Do this 📸☁️ 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #backup #photos #techtips #learnontiktok
+

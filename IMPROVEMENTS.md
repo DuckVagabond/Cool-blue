@@ -33,3 +33,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 27 | chargeport, hacked | Two dark phone videos; icons matched to each line and trigger words checked against the narration. hacked is a signs-and-tips format with a 'check, don't panic' ending | Unmeasured |
 | 28 | diamonds2 | Tighter rewrite of diamonds (24+ s to 20.6 s, shorter lines, payoff sooner) in the 50k-view clip's category | Unmeasured |
 | 29 | netherite, earbuds | Second Minecraft tip in the proven curiosity-hook format (ancient debris, Y 15) plus a dark neon audio-care video | Unmeasured |
+| 30 | screentime, backup | Back to dark phone topics after Minecraft flopped (2 views each); two relatable pain-point hooks | Unmeasured |
