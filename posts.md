@@ -108,3 +108,11 @@ Can't fall asleep at night? You're doing this wrong 😴🌙 3 mistakes, 3 fixes
 Hit snooze every morning? That's why you're so tired ⏰ Try this instead. Follow for part 2!
 #morningroutine #sleep #energy #lifehacks #learnontiktok
 
+## fridge (kitchen daylight scene)
+Food spoiling too fast? Check your fridge 🧊🍎 3 mistakes, 3 fixes. Follow for part 2!
+#fridge #foodhacks #kitchentips #savemoney #learnontiktok
+
+## focus (desk daylight scene)
+Can't focus while working? Fix your desk 💡 3 mistakes, 3 fixes. Follow for part 2!
+#focus #productivity #worktips #deskssetup #learnontiktok
+
