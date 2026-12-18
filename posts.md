@@ -152,3 +152,11 @@ Phone buzzing all day? Fix it in a minute 🔕📱 3 mistakes, 3 fixes. Follow f
 Battery dead by noon? Do this 🔋📱 3 mistakes, 3 fixes. Follow for part 2!
 #battery #phonetips #iphone #android #learnontiktok
 
+## chargeport (dark neon)
+Phone charging so slowly? Try this 🔌📱 3 mistakes, 3 fixes. Follow for part 2!
+#phonetips #charging #techtips #iphone #learnontiktok
+
+## hacked (dark bedroom, signs and tips)
+Is your phone hacked? Check these 3 signs 🔐📱 Not a guarantee, just a quick check. Follow for part 2!
+#cybersecurity #phonetips #privacy #techtips #learnontiktok
+

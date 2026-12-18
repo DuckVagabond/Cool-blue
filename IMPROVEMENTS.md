@@ -30,3 +30,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 24 | slowphone, scamtext | Two more dark, phone-first videos (neon and night bedroom) following the dark/phone pattern in the profile data | Phone + dark did best so far |
 | 25 | notifs | Dark neon phone video on notification overload, built on request while followers were flat | Unmeasured |
 | 26 | batterydrain | Battery topic (the top performer, 561 views) redone as a dark scene with a cute duck and a battery countdown (100% to 1%) in the hook | Unmeasured |
+| 27 | chargeport, hacked | Two dark phone videos; icons matched to each line and trigger words checked against the narration. hacked is a signs-and-tips format with a 'check, don't panic' ending | Unmeasured |
