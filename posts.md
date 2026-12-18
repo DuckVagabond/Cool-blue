@@ -132,3 +132,7 @@ ADHD or just a busy brain? 3 common signs 🧠 Not a diagnosis. If this sounds l
 Always tired and cranky? You might be dehydrated 💧 3 signs, 3 tips. Not medical advice. Follow for part 2!
 #hydration #health #wellness #waterintake #learnontiktok
 
+## tracking (dark neon scene)
+Your apps are tracking you 👁️📱 Turn these 3 things off. Follow for part 2!
+#privacy #phonetips #iphone #android #learnontiktok
+

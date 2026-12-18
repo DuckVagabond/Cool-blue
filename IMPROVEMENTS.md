@@ -26,3 +26,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 20 | weekend, shutdown | Friday-themed pair; new park daylight scene; desk window shortened so the title sits on the wall | User: focus is a good video for Fridays |
 | 21 | busybrain | New living-room scene; SIGN/TIP badges instead of MISTAKE/FIX; framed as signs + a visit-a-doctor tip, with 'not a diagnosis' on screen, instead of 'proof you have ADHD' | A video cannot diagnose anyone; the original framing was misleading |
 | 22 | thirsty | Same signs-and-tips format as busybrain on a safer topic; kitchen scene; 'not medical advice' in the closing line | Format follow-up |
+| 23 | tracking | Dark neon scene (magenta for mistakes, cyan for fixes) | Profile recording: dark videos 58-106 views vs bright 0-21 (confounded by recency; lostphone dark but 2) |

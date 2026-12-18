@@ -383,7 +383,25 @@ def scene_living(ctx, good, g):
     for cx in (290, 700):
         ctx.new_path(); rrect(ctx, cx - 160, 1180, 320, 190, 40); ctx.set_source_rgba(*C("#6a9ad8" if good else "#7a96b8")); ctx.fill_preserve(); ctx.set_line_width(7); ctx.set_source_rgba(*INK); ctx.stroke()
 
-SCENES = dict(living=scene_living, park=scene_park, kitchen=scene_kitchen, desk=scene_desk, bedroom=scene_bedroom, mine=scene_mine, cold=scene_cold, street=scene_street, cafe=scene_cafe)
+def scene_neon(ctx, good, g):
+    a, b = ("#04101e", "#0a2a3a") if good else ("#10041e", "#2a0a2e")
+    ctx.set_source(lingrad(0, 0, 0, 1920, [(0, C(a)), (1, C(b))])); ctx.paint()
+    col = (0.2, 0.9, 1.0) if good else (1.0, 0.25, 0.65)
+    for i in range(60):
+        ctx.new_path(); ctx.arc(_rng(i, 1080), 40 + _rng(i + 9, 900), 1.5 + i % 3, 0, 6.3); ctx.set_source_rgba(1, 1, 1, 0.3 + 0.3 * math.sin(g * 2 + i)); ctx.fill()
+    gr = cairo.RadialGradient(540, 760, 40, 540, 760, 640); gr.add_color_stop_rgba(0, *col, 0.28); gr.add_color_stop_rgba(1, *col, 0)
+    ctx.new_path(); ctx.arc(540, 760, 640, 0, 6.3); ctx.set_source(gr); ctx.fill()
+    hy = 1180
+    ctx.new_path(); ctx.rectangle(0, hy, 1080, 740); ctx.set_source(lingrad(0, hy, 0, 1920, [(0, (*col, 0.25)), (1, (0, 0, 0, 0.6))])); ctx.fill()
+    ctx.set_line_width(3)
+    for k in range(-12, 13):
+        ctx.new_path(); ctx.move_to(540 + k * 20, hy); ctx.line_to(540 + k * 260, 1920); ctx.set_source_rgba(*col, 0.5); ctx.stroke()
+    for j in range(9):
+        t = ((j + (g * 0.35) % 1) / 9.0) ** 2; y = hy + t * 740
+        ctx.new_path(); ctx.move_to(0, y); ctx.line_to(1080, y); ctx.set_source_rgba(*col, 0.5); ctx.stroke()
+    ctx.new_path(); ctx.move_to(0, hy); ctx.line_to(1080, hy); ctx.set_line_width(5); ctx.set_source_rgba(*col, 0.9); ctx.stroke()
+
+SCENES = dict(neon=scene_neon, living=scene_living, park=scene_park, kitchen=scene_kitchen, desk=scene_desk, bedroom=scene_bedroom, mine=scene_mine, cold=scene_cold, street=scene_street, cafe=scene_cafe)
 
 # ---------------------------------------------------------------- backgrounds
 def bg(ctx, theme, good, g, kind):
