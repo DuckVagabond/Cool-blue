@@ -192,3 +192,15 @@ Scanned a QR code on a parking meter? Read this 🚗⚠️ 3 mistakes, 3 fixes. 
 Free public Wi-Fi? Stop doing this 📶⚠️ 3 mistakes, 3 fixes. Follow for part 2!
 #publicwifi #cybersecurity #vpn #phonetips #learnontiktok
 
+## subs (dark neon)
+Paying for apps you forgot about? Check this 💸📱 3 mistakes, 3 fixes. Follow for part 2!
+#subscriptions #savemoney #moneytips #phonetips #learnontiktok
+
+## bankcall (dark bedroom)
+Got a call from your bank? Hang up 📞⚠️ 3 mistakes, 3 fixes. Follow for part 2!
+#scam #bankscam #cybersecurity #phonetips #learnontiktok
+
+## fakeshop (dark neon)
+Shopping online? Avoid fake stores like this 🛍️⚠️ 3 mistakes, 3 fixes. Follow for part 2!
+#onlineshopping #scam #cybersecurity #shoppingtips #learnontiktok
+

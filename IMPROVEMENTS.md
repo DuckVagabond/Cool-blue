@@ -35,3 +35,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 29 | netherite, earbuds | Second Minecraft tip in the proven curiosity-hook format (ancient debris, Y 15) plus a dark neon audio-care video | Unmeasured |
 | 30 | screentime, backup | Back to dark phone topics after Minecraft flopped (2 views each); two relatable pain-point hooks | Unmeasured |
 | 31 | laptopslow, qrscam, publicwifi | Added two new engine icons (laptop, qr) so visuals match the topic instead of stand-ins; kept dark phone/tech pain-point hooks; fixed text/icon overlaps found in review | Unmeasured |
+| 32 | subs, bankcall, fakeshop | Three more dark pain-point videos (money leak, phone scam, shopping scam); fakeshop's dark cart icon swapped for the bag after review | Unmeasured |
