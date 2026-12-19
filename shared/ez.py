@@ -132,6 +132,16 @@ def ic_pick(ctx, col):
     ctx.new_path(); ctx.move_to(-0.7, 0.8); ctx.line_to(0.5, -0.5); ctx.set_line_width(0.12); ctx.set_source_rgba(*C("#8a5a30")); ctx.stroke()
     ctx.new_path(); ctx.move_to(-0.2, -0.95); ctx.curve_to(0.6, -1.0, 1.1, -0.4, 1.0, 0.3); ctx.line_to(0.75, 0.15); ctx.curve_to(0.8, -0.3, 0.4, -0.65, -0.2, -0.65); ctx.close_path(); _fg(ctx, _vg("#9ee8f0", "#3aa8c0"))
 
+def ic_laptop(ctx, col):
+    ctx.new_path(); rrect(ctx, -0.8, -0.75, 1.6, 1.1, 0.1); _fg(ctx, C("#2a2d3a")); ctx.new_path(); rrect(ctx, -0.65, -0.6, 1.3, 0.8, 0.05); _fg(ctx, _vg("#9ad0ff", "#4a88e0"))
+    ctx.new_path(); rrect(ctx, -1.05, 0.4, 2.1, 0.22, 0.1); _fg(ctx, _vg("#d0d6e6", "#8a92aa"))
+def ic_qr(ctx, col):
+    ctx.new_path(); rrect(ctx, -0.9, -0.9, 1.8, 1.8, 0.12); _fg(ctx, (1, 1, 1, 1))
+    for bx, by in ((-0.7, -0.7), (0.2, -0.7), (-0.7, 0.2)):
+        ctx.new_path(); rrect(ctx, bx, by, 0.5, 0.5, 0.04); ctx.set_source_rgba(*C("#1a1d2a")); ctx.fill(); ctx.new_path(); rrect(ctx, bx + 0.13, by + 0.13, 0.24, 0.24, 0.02); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+    for bx, by in ((0.25, 0.25), (0.55, 0.3), (0.3, 0.6), (-0.05, 0.05), (0.05, -0.2), (-0.15, 0.5), (0.6, 0.6)):
+        ctx.new_path(); rrect(ctx, bx, by, 0.18, 0.18, 0.02); ctx.set_source_rgba(*C("#1a1d2a")); ctx.fill()
+
 ICONS = {k[3:]: v for k, v in dict(globals()).items() if k.startswith("ic_")}
 
 def icon(ctx, name, x, y, size, rot=0.0, col=None):

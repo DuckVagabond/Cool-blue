@@ -180,3 +180,15 @@ Screen time over 6 hours? Do this 📱⏳ 3 mistakes, 3 fixes. Follow for part 2
 Lose your phone, lose your photos? Do this 📸☁️ 3 mistakes, 3 fixes. Follow for part 2!
 #phonetips #backup #photos #techtips #learnontiktok
 
+## laptopslow (dark neon)
+Laptop slow and loud? Fix it today 💻🔥 3 mistakes, 3 fixes. Follow for part 2!
+#laptop #techtips #pctips #productivity #learnontiktok
+
+## qrscam (dark bedroom)
+Scanned a QR code on a parking meter? Read this 🚗⚠️ 3 mistakes, 3 fixes. Follow for part 2!
+#qrcode #scam #cybersecurity #phonetips #learnontiktok
+
+## publicwifi (dark neon)
+Free public Wi-Fi? Stop doing this 📶⚠️ 3 mistakes, 3 fixes. Follow for part 2!
+#publicwifi #cybersecurity #vpn #phonetips #learnontiktok
+
