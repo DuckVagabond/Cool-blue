@@ -208,3 +208,8 @@ Shopping online? Avoid fake stores like this 🛍️⚠️ 3 mistakes, 3 fixes. 
 Would you know if the voice on the phone wasn't real? 📞⚠️ Agree on a family code word today and send this to someone who needs it. Which would you do first? Tell me below 👇
 #scamalert #familysafety #cybersecurity #phonetips #learnontiktok
 
+## scamquiz (swarm video 1: Scam or Legit quiz, fake chat screen)
+TikTok: Scam or legit? You get 3 seconds 👀 How many red flags did you catch? Comment your score 👇 Send this to someone job hunting. (US tip: forward scam texts to 7726 and report at ReportFraud.ftc.gov.) General info, not legal advice.
+#scamalert #jobscam #cybersecurity #phonetips #learnontiktok
+
+YouTube Shorts title: Scam or legit? Spot the 3 red flags in 3 seconds #Shorts
