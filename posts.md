@@ -204,3 +204,7 @@ Got a call from your bank? Hang up 📞⚠️ 3 mistakes, 3 fixes. Follow for pa
 Shopping online? Avoid fake stores like this 🛍️⚠️ 3 mistakes, 3 fixes. Follow for part 2!
 #onlineshopping #scam #cybersecurity #shoppingtips #learnontiktok
 
+## familycall (team video 1: dark bedroom, share + comment bait)
+Would you know if the voice on the phone wasn't real? 📞⚠️ Agree on a family code word today and send this to someone who needs it. Which would you do first? Tell me below 👇
+#scamalert #familysafety #cybersecurity #phonetips #learnontiktok
+

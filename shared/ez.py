@@ -714,7 +714,17 @@ def run(D, spec):
         if kind == "end" and getattr(spec, "LOOP", True):
             al = ease((lt - (s["dur"] - 1.0)) / 0.7)
             if al > 0: kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], 3.0, 99, alpha=al)
-        if kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
+        hs = getattr(spec, "HOOKSCALE", 1.0)
+        if kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, int(112 * hs), (1, 1, 1, 1)), (spec.TITLE[1], 400 + int(115 * hs), int(70 * hs), C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
+        fl = getattr(spec, "FLASH", {}).get(i)
+        if fl and not cover:
+            if lt < 0.18: ctx.save(); ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - lt / 0.18)); ctx.fill(); ctx.restore()
+            if lt < 1.6:
+                ctx.save(); ctx.translate(9 * math.sin(lt * 60) * max(0, 0.7 - lt), 0); kit.bigtext(ctx, [(fl, 590, 110, C("#ff3b3b"))], lt, 1.2); ctx.restore()
+        q = getattr(spec, "QUESTION", None)
+        if q and kind == "end" and not cover:
+            qq = lt - 0.2
+            if qq > 0: kit.bigtext(ctx, [(q[0], 300, 78, (1, 1, 1, 1))] + [(o, 410 + 110 * n_, 90, C(c_)) for n_, (o, c_) in enumerate(q[1])], qq, s["dur"] - 1.5, 1.0)
         if cover: return
         if kind not in ("res",): kit.hudbar(ctx, spec.HUD[0], lerp(spec.HUD[1][max(i - 1, 0)], spec.HUD[1][i], ease(lt / 1.0)))
         badges = {s_["id"]: v for s_, v in zip(shots, [None] + [(t_, 0 if q_ < 3 else 1) for q_, t_ in enumerate(getattr(spec, "BADGES", ["MISTAKE 1", "MISTAKE 2", "MISTAKE 3", "FIX 1", "FIX 2", "FIX 3", "WEEKS LATER"]))] + [None]) if v}
