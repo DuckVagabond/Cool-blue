@@ -19,11 +19,12 @@ def badge(ctx, txt, good, lt):
     ctx.save(); ctx.translate(W / 2, 150); ctx.scale(max(k, .001), max(k, .001))
     ctx.new_path(); rrect(ctx, -170, -34, 340, 68, 34); ctx.set_source_rgba(*col); ctx.fill_preserve(); ctx.set_line_width(6); ctx.set_source_rgba(*INK); ctx.stroke()
     text(ctx, txt, 0, 0, 38, (1, 1, 1, 1), stroke=(0, 0, 0, 0), sw=0, ink=False); ctx.restore()
-def overlay(ctx, shots, i, lt, fno, total, badges, cap_y=1500):
-    s = shots[i]; progress(ctx, s["start"] + lt, total)
+def overlay(ctx, shots, i, lt, fno, total, badges, cap_y=1500, cap_size=72, top_dy=0):
+    s = shots[i]; ctx.save(); ctx.translate(0, top_dy); progress(ctx, s["start"] + lt, total)
     if s["id"] in badges: badge(ctx, badges[s["id"]][0], badges[s["id"]][1], lt)
+    ctx.restore()
     if s["id"] == "result": cta(ctx, lt)
-    vignette(ctx, 0.25); grain(ctx, fno); caption3(ctx, s, lt, y=cap_y)
+    vignette(ctx, 0.25); grain(ctx, fno); caption3(ctx, s, lt, y=cap_y, size=cap_size)
 def main(D, shots, frame):
     os.makedirs(os.path.join(D, "scenes"), exist_ok=True); order = [s["id"] for s in shots]
     def render_shot(i, still=None):

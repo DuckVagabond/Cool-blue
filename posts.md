@@ -213,3 +213,11 @@ TikTok: Scam or legit? You get 3 seconds 👀 How many red flags did you catch? 
 #scamalert #jobscam #cybersecurity #phonetips #learnontiktok
 
 YouTube Shorts title: Scam or legit? Spot the 3 red flags in 3 seconds #Shorts
+## tollscam_tt (TikTok cut, 20.3 s) and tollscam_yt (YouTube Shorts cut, 22.5 s)
+TikTok: Got a text saying you owe a small toll? Probably a scam 🚫 Don't tap the link. Delete it, check your real toll account, report at ic3.gov (US). Did you get one? Comment YES 👇 Share with someone who drives. General info, not legal advice. Please label as AI-generated if TikTok asks.
+#scamalert #tollscam #textscam #cybersecurity #learnontiktok
+
+YouTube title: Unpaid Toll Text Scam: How to Spot It in 15 Seconds
+YouTube description: Got a text saying you owe an unpaid toll? It's probably a scam. Three red flags: a small amount with a deadline, a look-alike link, and pressure to pay now. Don't click. Delete the text, check your account on the official toll website or app, and report it (US: ic3.gov, reportfraud.ftc.gov, or forward to 7726). The FBI warned about these texts in 2024. Subscribe for more scam checks.
+#Shorts #tollscam #scamalert #textscam #cybersecurity
+

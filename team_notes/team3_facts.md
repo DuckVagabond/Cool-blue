@@ -1,0 +1,3 @@
+# Fact-check and policy QA (see final message for full text)
+Primary pages (support.tiktok.com, support.google.com) could not be fetched: network blocked. Findings come from WebSearch result summaries.
+Sources: ic3.gov/PSA/2024/PSA240412 (12 Apr 2024); consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam; support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content; support.google.com/youtube/answer/14328491; TechCrunch 2024-05-09 (TikTok Content Credentials); TechCrunch 2022-08-18 (Shorts watermark); plagiarismtoday 2025-07-08 (inauthentic content).

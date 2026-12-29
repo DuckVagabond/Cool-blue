@@ -463,7 +463,7 @@ def _fit(ctx, s, x, size):
 def focus_of(it):
     k = it[0]
     if k in ("icon", "stack", "text", "speech"): return (it[2], it[3])
-    if k in ("card", "bar", "num", "chart", "ring", "gauge", "wipe", "phone", "wave", "sms"): return (it[1], it[2])
+    if k in ("card", "bar", "num", "chart", "ring", "gauge", "wipe", "phone", "wave", "sms", "lock"): return (it[1], it[2])
     return None
 
 def draw_item(ctx, it, lt, g):
@@ -572,6 +572,28 @@ def draw_item(ctx, it, lt, g):
                         ctx.new_path(); ctx.arc(w - 130, -bh / 2, 30 * pk, 0, 6.3); ctx.set_source_rgba(*C("#ff3b3b")); ctx.fill(); text(ctx, "!", w - 130, -bh / 2 + 2, 40, (1, 1, 1, 1), stroke=(0, 0, 0, 0), sw=0, ink=False)
                     ctx.restore()
                 yy += bh + 26
+    elif kind == "lock":
+        _, x, y, w, notifs = it[:5]; n = len(notifs); hh = o.get("h", 190 + 168 * n + 30); flags = o.get("fl", {})
+        if pop(ctx, x, y, t, lt, o.get("a", "none"), o.get("rot", 0.0), g):
+            ctx.new_path(); rrect(ctx, -w / 2, -hh / 2, w, hh, 58); ctx.set_source_rgba(*C("#05060c")); ctx.fill_preserve(); ctx.set_line_width(8); ctx.set_source_rgba(*INK); ctx.stroke()
+            ctx.new_path(); rrect(ctx, -w / 2 + 14, -hh / 2 + 14, w - 28, hh - 28, 46); ctx.set_source(lingrad(0, -hh / 2, 0, hh / 2, [(0, C("#2b3a8a")), (1, C("#7a3f9a"))])); ctx.fill()
+            text(ctx, o.get("time", "9:41"), 0, -hh / 2 + 100, 96, (1, 1, 1, 1), stroke=(0, 0, 0, 0), sw=0, ink=False)
+            for j, nt in enumerate(notifs):
+                app, title, body, when = nt; ny = -hh / 2 + 190 + 168 * j + 74
+                kk = spring((lt - 0.12 - 0.35 * j) / 0.3) if not o.get("all") else 1.0
+                if kk <= 0: continue
+                ctx.save(); ctx.translate(0, ny); ctx.scale(max(kk, .001), max(kk, .001))
+                ctx.new_path(); rrect(ctx, -w / 2 + 34, -74, w - 68, 148, 30); ctx.set_source_rgba(0.94, 0.94, 0.97, 0.94); ctx.fill()
+                ctx.new_path(); rrect(ctx, -w / 2 + 54, -56, 56, 56, 15); ctx.set_source_rgba(*C("#34c759")); ctx.fill()
+                text(ctx, app, -w / 2 + 112 + 80, -42, 26, C("#5a6078"), stroke=(0, 0, 0, 0), sw=0, ink=False); text(ctx, when, w / 2 - 96, -42, 24, C("#8a90a8"), stroke=(0, 0, 0, 0), sw=0, ink=False)
+                text(ctx, title, 30, -8, 36, C("#14172a"), stroke=(0, 0, 0, 0), sw=0, ink=False)
+                for li, ln in enumerate(body.split("|")): text(ctx, ln, 30, 28 + 34 * li, 31, C("#2a2e44"), stroke=(0, 0, 0, 0), sw=0, ink=False)
+                ft = flags.get(j, flags.get(str(j)))
+                if ft is not None and lt >= ft:
+                    pk = 1 + 0.03 * math.sin(lt * 12)
+                    ctx.new_path(); rrect(ctx, -w / 2 + 28, -80, w - 56, 160, 34); ctx.set_line_width(9); ctx.set_source_rgba(*C("#ff3b3b")); ctx.stroke()
+                    ctx.new_path(); ctx.arc(w / 2 - 34, -80, 30 * pk, 0, 6.3); ctx.set_source_rgba(*C("#ff3b3b")); ctx.fill(); text(ctx, "!", w / 2 - 34, -78, 40, (1, 1, 1, 1), stroke=(0, 0, 0, 0), sw=0, ink=False)
+                ctx.restore()
     elif kind == "wave":
         _, x, y, w, hh, speed, amp, col = it[:8]
         if pop(ctx, x, y, t, lt, "none", 0, g):
@@ -711,7 +733,9 @@ def run(D, spec):
         nm = getattr(spec, "NO_MASCOT", False)
         if nm: ctx.save(); ctx.translate(540, 830); ctx.scale(1.3, 1.3); ctx.translate(-540, -700)
         if kind in ("hook", "end"): ctx.save(); ctx.translate(0, 80)
+        ctx.save(); ctx.translate(0, getattr(spec, "YSHIFT", 0))
         for it in items[i]: draw_item(ctx, it, 2.2 if cover else lt, g)
+        ctx.restore()
         if kind in ("hook", "end"): ctx.restore()
         if nm: ctx.restore()
         mx, my, ms = getattr(spec, "MASCOT", (540, 1235, 1.15)); mood = spec.MOODS[i]
@@ -748,10 +772,10 @@ def run(D, spec):
             qq = lt - 0.2
             if qq > 0: kit.bigtext(ctx, [(q[0], 300, 78, (1, 1, 1, 1))] + [(o, 410 + 110 * n_, 90, C(c_)) for n_, (o, c_) in enumerate(q[1])], qq, s["dur"] - 1.5, 1.0)
         if cover: return
-        if kind not in ("res",): kit.hudbar(ctx, spec.HUD[0], lerp(spec.HUD[1][max(i - 1, 0)], spec.HUD[1][i], ease(lt / 1.0)), y=getattr(spec, "HUD_Y", 1610))
+        if kind not in ("res",) and getattr(spec, "HUD_Y", 1610) is not None: kit.hudbar(ctx, spec.HUD[0], lerp(spec.HUD[1][max(i - 1, 0)], spec.HUD[1][i], ease(lt / 1.0)), y=getattr(spec, "HUD_Y", 1610))
         badges = {s_["id"]: v for s_, v in zip(shots, [None] + [(t_, 0 if q_ < 3 else 1) for q_, t_ in enumerate(getattr(spec, "BADGES", ["MISTAKE 1", "MISTAKE 2", "MISTAKE 3", "FIX 1", "FIX 2", "FIX 3", "WEEKS LATER"]))] + [None]) if v}
         if FEATURES["trans"]: transition(ctx, lt, C(theme.get("accent", "#ffd23f")))
-        kit.overlay(ctx, shots, i, lt, fno, TOTAL, badges, cap_y=getattr(spec, "CAP_Y", 1500))
+        kit.overlay(ctx, shots, i, lt, fno, TOTAL, badges, cap_y=getattr(spec, "CAP_Y", 1500), cap_size=getattr(spec, "CAPSIZE", 72), top_dy=getattr(spec, "TOP_DY", 0))
     return shots, TOTAL, frame
 
 def main(D, spec):
