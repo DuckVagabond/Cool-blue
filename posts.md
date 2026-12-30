@@ -231,3 +231,8 @@ TikTok: Duck Gets Scammed, episode 2 🦆📞 The fox calls pretending to be the
 #duckgetsscammed #scamalert #staysafe #cybersecurity #learnontiktok
 YouTube title: Duck Gets Scammed #2: The Fake Bank Call (Never Share This Code)
 YouTube description: Episode 2. The fox calls the duck, says he is from the bank and asks for the code that was just texted. Never share a verification code with a caller. Hang up, then call the number on your card or the official app. Subscribe for episode 3. #Shorts #scamalert #phonescam #cybersecurity
+## duck3 (Duck Gets Scammed, ep 3)
+TikTok: Duck Gets Scammed, episode 3 🦆📦 The fox sends a "delivery failed" text with a tiny fee and a page that wants the duck's card. Rules: don't tap the link, check your real orders, never pay fees through a text link. Score: Duck 2, Fox 1. Follow for episode 4 👇
+#duckgetsscammed #scamalert #staysafe #cybersecurity #learnontiktok
+YouTube title: Duck Gets Scammed #3: The Fake Delivery Text
+YouTube description: Episode 3. A text says a delivery failed and asks for a small fee to reschedule, then a page asks for the card number. Don't tap the link. Check your real orders in the shop's own app or website, and never pay fees through a link in a text. Subscribe for episode 4. #Shorts #scamalert #textscam #cybersecurity
