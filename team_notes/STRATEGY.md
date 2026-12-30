@@ -1,0 +1,6 @@
+# Channel strategy (manager decision, 2026-12-30)
+Evidence (owner screenshots): ~60 videos, median ~89 views, 12 followers. Recent videos 40-68% "bonus views"; organic ~86 (tollscam) / ~243 (familycall). Retention (avg watch 7.6 s, 8% completion) is the likely gate. Topic/scene/art differences are within noise (n=1 per variant). Report sources are model output; much of the web research is marketing blogs, unverified.
+Decision: stop standalone template tips. Run a SERIES: "Duck Gets Scammed" (duck = victim, fox = scammer, one real scam per episode, one-line rule, cliffhanger). Test 10 episodes before judging.
+Measure per video from analytics, one log row each: organic views, 3 s hold, avg watch %, completion %, shares, follows per 1k organic views (TikTok); viewed-vs-swiped-away (YouTube).
+Monetization reality (unverified, check in-app): TikTok Creator Rewards needs 10k followers, 100k views/30 days, videos over 1 min; YouTube ad tier far away. First money routes with no audience: UGC/portfolio services, free checklist lead magnet, disclosed affiliate links later. Vary formats to avoid YouTube "inauthentic content" flags.
+Next episodes: ep2 fake-call voice, ep3 delivery-text, ep4 fake job offer, then Myth Court as a second series.

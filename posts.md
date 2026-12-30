@@ -221,3 +221,8 @@ YouTube title: Unpaid Toll Text Scam: How to Spot It in 15 Seconds
 YouTube description: Got a text saying you owe an unpaid toll? It's probably a scam. Three red flags: a small amount with a deadline, a look-alike link, and pressure to pay now. Don't click. Delete the text, check your account on the official toll website or app, and report it (US: ic3.gov, reportfraud.ftc.gov, or forward to 7726). The FBI warned about these texts in 2024. Subscribe for more scam checks.
 #Shorts #tollscam #scamalert #textscam #cybersecurity
 
+## duck1 (Duck Gets Scammed, ep 1)
+TikTok: Duck Gets Scammed, episode 1 🦆🦊 A "free phone" text. One tap. Fox wins round one. Rule: never tap prize links, open the real app yourself, turn on 2-step. Follow for episode 2 👇
+#duckgetsscammed #scamalert #scamtok #staysafe #learnontiktok
+YouTube title: Duck Gets Scammed #1: The "Free Phone" Text Scam
+YouTube description: Episode 1. A text says the duck won a free phone. He taps the link and types his password, and the fox takes his account. How to stay safe: never tap prize links, open the real app yourself, change the password and turn on two-step verification. Subscribe for episode 2. #Shorts #scamalert #textscam #cybersecurity
