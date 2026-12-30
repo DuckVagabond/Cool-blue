@@ -223,6 +223,6 @@ YouTube description: Got a text saying you owe an unpaid toll? It's probably a s
 
 ## duck1 (Duck Gets Scammed, ep 1)
 TikTok: Duck Gets Scammed, episode 1 🦆🦊 A "free phone" text. One tap. Fox wins round one. Rule: never tap prize links, open the real app yourself, turn on 2-step. Follow for episode 2 👇
-#duckgetsscammed #scamalert #scamtok #staysafe #learnontiktok
+#duckgetsscammed #scamalert #staysafe #learnontiktok
 YouTube title: Duck Gets Scammed #1: The "Free Phone" Text Scam
 YouTube description: Episode 1. A text says the duck won a free phone. He taps the link and types his password, and the fox takes his account. How to stay safe: never tap prize links, open the real app yourself, change the password and turn on two-step verification. Subscribe for episode 2. #Shorts #scamalert #textscam #cybersecurity
