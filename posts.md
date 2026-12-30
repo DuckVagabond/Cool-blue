@@ -226,3 +226,8 @@ TikTok: Duck Gets Scammed, episode 1 🦆🦊 A "free phone" text. One tap. Fox 
 #duckgetsscammed #scamalert #staysafe #learnontiktok
 YouTube title: Duck Gets Scammed #1: The "Free Phone" Text Scam
 YouTube description: Episode 1. A text says the duck won a free phone. He taps the link and types his password, and the fox takes his account. How to stay safe: never tap prize links, open the real app yourself, change the password and turn on two-step verification. Subscribe for episode 2. #Shorts #scamalert #textscam #cybersecurity
+## duck2 (Duck Gets Scammed, ep 2)
+TikTok: Duck Gets Scammed, episode 2 🦆📞 The fox calls pretending to be the bank and wants the code that was texted to the duck. Rule: hang up, call the number on your card, never share a code. Score: Duck 1, Fox 1. Follow for episode 3 👇
+#duckgetsscammed #scamalert #staysafe #cybersecurity #learnontiktok
+YouTube title: Duck Gets Scammed #2: The Fake Bank Call (Never Share This Code)
+YouTube description: Episode 2. The fox calls the duck, says he is from the bank and asks for the code that was just texted. Never share a verification code with a caller. Hang up, then call the number on your card or the official app. Subscribe for episode 3. #Shorts #scamalert #phonescam #cybersecurity
