@@ -42,3 +42,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 36 | duck1_tt, duck1_yt | Strategy pivot to a story series (Duck Gets Scammed ep 1): victim story, fox villain, cliffhanger, 3 rules. Based on team-4 reports (team_notes/team4_*.md, STRATEGY.md) | Unmeasured |
 | 37 | duck2_tt, duck2_yt | Series ep 2 (fake bank call), score line Duck 1 Fox 1, continues ep 1 cliffhanger; hook text visible at frame 1 | Unmeasured |
 | 38 | duck3_tt, duck3_yt | Series ep 3 (fake delivery fee text), score Duck 2 Fox 1, fixes: hook box vs title overlap | Unmeasured |
+| 39 | duck4_tt, duck4_yt | Hook test: new HOOKTEXT option replaces the title card with a huge hook line visible at frame 1 (response to analytics: avg watch 5.2-5.8 s, drop at 0:01) | Unmeasured |

@@ -757,11 +757,13 @@ def run(D, spec):
                 text(ctx, spec.RESULT, 0, 3, 46, INK, stroke=(0, 0, 0, 0), sw=0, ink=False); ctx.restore()
         lab = spec.LABELS[i]
         if lab: label2(ctx, lab, 540, 330, "#1fa85a" if good else "#e8382f", lt - 1.0, getattr(spec, "LABEL_SIZE", 64), -0.03)
-        if kind == "end" and getattr(spec, "LOOP", True):
+        if kind == "end" and getattr(spec, "LOOP", True) and not getattr(spec, "HOOKTEXT", None):
             al = ease((lt - (s["dur"] - 1.0)) / 0.7)
             if al > 0: kit.bigtext(ctx, [(spec.TITLE[0], 400, 112, (1, 1, 1, 1)), (spec.TITLE[1], 515, 70, C(theme.get("accent", "#ffd23f")))], 3.0, 99, alpha=al)
         hs = getattr(spec, "HOOKSCALE", 1.0)
-        if kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, int(112 * hs), (1, 1, 1, 1)), (spec.TITLE[1], 400 + int(115 * hs), int(70 * hs), C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
+        ht = getattr(spec, "HOOKTEXT", None)
+        if ht and kind == "hook": kit.bigtext(ctx, [(a, b, c, C(d)) for a, b, c, d in ht], (lt + 0.35) if not cover else 0.8, 2.6 if not cover else 99)
+        elif kind in ("hook",) or (cover and kind == "hook"): kit.bigtext(ctx, [(spec.TITLE[0], 400, int(112 * hs), (1, 1, 1, 1)), (spec.TITLE[1], 400 + int(115 * hs), int(70 * hs), C(theme.get("accent", "#ffd23f")))], lt if not cover else 0.8, 2.2 if not cover else 99)
         fl = getattr(spec, "FLASH", {}).get(i)
         if fl and not cover:
             if lt < 0.18: ctx.save(); ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.55 * (1 - lt / 0.18)); ctx.fill(); ctx.restore()

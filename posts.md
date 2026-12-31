@@ -236,3 +236,8 @@ TikTok: Duck Gets Scammed, episode 3 🦆📦 The fox sends a "delivery failed" 
 #duckgetsscammed #scamalert #staysafe #cybersecurity #learnontiktok
 YouTube title: Duck Gets Scammed #3: The Fake Delivery Text
 YouTube description: Episode 3. A text says a delivery failed and asks for a small fee to reschedule, then a page asks for the card number. Don't tap the link. Check your real orders in the shop's own app or website, and never pay fees through a link in a text. Subscribe for episode 4. #Shorts #scamalert #textscam #cybersecurity
+## duck4 (Duck Gets Scammed, ep 4)
+TikTok: $400 a day? Easy? 🦆💼 Episode 4: a text offers the duck a remote job with no interview, just send your ID. Rules: be careful when a job texts first, never send ID before a real interview, look up the company yourself. Score: Duck 2, Fox 2. Would you have said yes? 👇
+#duckgetsscammed #scamalert #jobscam #staysafe #cybersecurity
+YouTube title: Duck Gets Scammed #4: The "$400 a Day" Job Text
+YouTube description: Episode 4. A text offers a remote job at $400 a day with no interview and asks for an ID. Be careful when a job texts you first, never send ID before a real interview, and look up the company yourself. Subscribe for episode 5. #Shorts #scamalert #jobscam #cybersecurity

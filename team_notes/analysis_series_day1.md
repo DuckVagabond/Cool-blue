@@ -3,3 +3,11 @@ Observed: ep1 275 views (21 h old), ep2 290 (18 h), ep3 280 (13 h). ep2: 0 likes
 Reading: all five newest videos sit at 268-407, a step up from the old ~90 floor; the three episodes are nearly identical (275/280/290) regardless of age and topic -> looks like a fixed distribution allocation, not audience response. Unknown how much is platform bonus views (was 40-68% on the last two measured). Engagement ~0.2-0.4% likes, ~0 follows: no conversion yet. 3 episodes in one day is too early to judge the series (plan: 10 episodes).
 Do not buy the in-app "Promote" boost (EUR 3 = 3,952 views): bought views from untargeted audiences do not fix retention or follow conversion.
 Needed next: per-video analytics for ep1 and ep3 (avg watch time, watched-full %, retention curve, traffic source, new followers, bonus-view line).
+
+## Per-video analytics (owner recording, 2026-12-31) 
+ep1: 275 views, 2 likes, 0 cmt/share/save, play time 30m33s, avg watch 5.8 s of 21.5 s (27%), full watch 9.12%, 0 new followers, "most viewers stopped at 0:01".
+ep2: 290 views, 0 likes, 31m18s, avg 5.8 s of 20.2 s, full 6.42%, 0 followers, traffic For You 99.4%, profile 0.6%, following 0%.
+ep3: 280 views, 1 like, 26m46s, avg 5.2 s of 21.1 s, full 6.41%, 0 followers, For You 99.7%.
+Compare familycall: avg 7.6 s of 23.2 s (33%), full 8.0%. Series is slightly worse. Curve: steep drop in the first second or two, then a flat tail; those who stay mostly finish (6-9%).
+Conclusion: first-1-2 s is the gate on all three topics; common to all: top-third title card ("DUCK GETS SCAMMED / EPISODE N") with the real hook small, cute flat visuals. Followers see none of it (Following 0.0%). Hypothesis (untested): remove the title card, open on a huge payoff line.
+Test: duck4 uses HOOKTEXT (no title card; "$400 A DAY? / EASY JOB?" huge, visible at frame 1). Compare avg watch and "stopped at 0:01" against 5.2-5.8 s. One episode is not a test; need 3.
