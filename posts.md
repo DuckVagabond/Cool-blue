@@ -246,3 +246,8 @@ TikTok: Would you send it? 📱💸 A new number says "Mom it's me, lost my phon
 #scamalert #staysafe #cybersecurity #learnontiktok #familyscam
 YouTube title: "Mom, I Lost My Phone" Text Scam: What to Do in 10 Seconds
 YouTube description: A new number texts "it's me, I lost my phone, send money now." This is a known family-emergency scam. Call your family member on the number you already have, ask a question only they would know, and hang up on anyone who rushes you. Dramatization for awareness. Subscribe for more scam checks. #Shorts #scamalert #familyscam #cybersecurity
+## insouts (2027 Scam Ins & Outs, 12.8 s, silent list, add a TRENDING SOUND in the TikTok editor at low volume)
+TikTok: 2027 scam ins & outs 🚫✅ OUT: tapping text links. IN: opening the real app. Save this and send it to someone who needs it 👇 What would you add? (General tips, not professional advice.)
+#2027 #scamalert #insandouts #staysafe #cybersecurity
+YouTube title: 2027 Scam Ins & Outs: 5 Habits to Drop (and Replace)
+YouTube description: Five scam-safety habits to leave behind in 2027 and what to do instead: don't tap text links (open the real app), don't act in panic (pause 10 seconds), never share codes, stop reusing one password (use a password manager and 2-step verification), and check the company before a too-good-to-be-true deal. General tips. Save this and send it to someone who needs it. #Shorts #scamalert #cybersecurity #2027
