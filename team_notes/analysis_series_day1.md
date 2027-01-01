@@ -11,3 +11,6 @@ ep3: 280 views, 1 like, 26m46s, avg 5.2 s of 21.1 s, full 6.41%, 0 followers, Fo
 Compare familycall: avg 7.6 s of 23.2 s (33%), full 8.0%. Series is slightly worse. Curve: steep drop in the first second or two, then a flat tail; those who stay mostly finish (6-9%).
 Conclusion: first-1-2 s is the gate on all three topics; common to all: top-third title card ("DUCK GETS SCAMMED / EPISODE N") with the real hook small, cute flat visuals. Followers see none of it (Following 0.0%). Hypothesis (untested): remove the title card, open on a huge payoff line.
 Test: duck4 uses HOOKTEXT (no title card; "$400 A DAY? / EASY JOB?" huge, visible at frame 1). Compare avg watch and "stopped at 0:01" against 5.2-5.8 s. One episode is not a test; need 3.
+
+## ep4 result (owner recording, 2027-01-01)
+ep4 (HOOKTEXT, no title card): 263 views, avg watch 4.9 s of 22.3 s, 5.59% full, retention 22%, 0 followers, For You 98.6%, profile 0.7%. Not better than ep1-3 (5.2-5.8 s). Differences of <1 s / ~3 points are within noise at n~280 (skeptic report, team5_skeptic.md). Views flat at ~260-310 for every video: consistent with a fixed cold-start pool. Next test: 13-15 s length, sound at frame 0, new format (thread1: fake text thread + countdown, HOOKSFX, config speed 1.18). Success only if finish >=15%, avg watch >=45% of length, or organic views >=450; otherwise content-independent.

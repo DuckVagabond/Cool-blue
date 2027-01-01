@@ -43,3 +43,4 @@ Judged from my own review of rendered frames and QA numbers (no audience data is
 | 37 | duck2_tt, duck2_yt | Series ep 2 (fake bank call), score line Duck 1 Fox 1, continues ep 1 cliffhanger; hook text visible at frame 1 | Unmeasured |
 | 38 | duck3_tt, duck3_yt | Series ep 3 (fake delivery fee text), score Duck 2 Fox 1, fixes: hook box vs title overlap | Unmeasured |
 | 39 | duck4_tt, duck4_yt | Hook test: new HOOKTEXT option replaces the title card with a huge hook line visible at frame 1 (response to analytics: avg watch 5.2-5.8 s, drop at 0:01) | Unmeasured |
+| 40 | thread1_tt, thread1_yt | Format test after ep4 analytics: 15 s (was 22), text-thread + countdown, HOOKSFX buzz/ding at frame 0, voice 1.18x (config speed), no story mascot focus, loop-free end question. Team-5 notes | Unmeasured |

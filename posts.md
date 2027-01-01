@@ -241,3 +241,8 @@ TikTok: $400 a day? Easy? 🦆💼 Episode 4: a text offers the duck a remote jo
 #duckgetsscammed #scamalert #jobscam #staysafe #cybersecurity
 YouTube title: Duck Gets Scammed #4: The "$400 a Day" Job Text
 YouTube description: Episode 4. A text offers a remote job at $400 a day with no interview and asks for an ID. Be careful when a job texts you first, never send ID before a real interview, and look up the company yourself. Subscribe for episode 5. #Shorts #scamalert #jobscam #cybersecurity
+## thread1 (fake family-emergency text thread, 15 s) - format test, TikTok + YouTube
+TikTok: Would you send it? 📱💸 A new number says "Mom it's me, lost my phone, send $400 now." Scam. Call your kid's real number, ask something only they'd know, hang up if it rushes you. Dramatization. Comment YES or NO WAY 👇
+#scamalert #staysafe #cybersecurity #learnontiktok #familyscam
+YouTube title: "Mom, I Lost My Phone" Text Scam: What to Do in 10 Seconds
+YouTube description: A new number texts "it's me, I lost my phone, send money now." This is a known family-emergency scam. Call your family member on the number you already have, ask a question only they would know, and hang up on anyone who rushes you. Dramatization for awareness. Subscribe for more scam checks. #Shorts #scamalert #familyscam #cybersecurity

@@ -708,6 +708,7 @@ def auto_sfx(ids, spec=None, D=None):
                 elif it[0] in ("icon", "card", "phone", "speech", "wipe", "stack") and first_icon: ev.append((t, "pop")); first_icon = False
             if k == "res": ev.append((0.8, "ding"))
             if k == "hook": ev.append((2.2, "buzz"))
+            if k == "hook" and getattr(spec, "HOOKSFX", False): ev += [(0.0, "buzz"), (0.25, "ding")]
         ev.sort(); keep = []
         for t, n in ev:
             if keep and abs(t - keep[-1][0]) < 0.1 and n == keep[-1][1]: continue
