@@ -256,3 +256,8 @@ TikTok: One of these two texts is a scam. Which one? 🤔 Pick before the timer 
 #scamalert #spotthescam #staysafe #cybersecurity #learnontiktok
 YouTube title: Which Text Is the Scam? Spot It in 10 Seconds
 YouTube description: Two text messages, one scam. Can you tell which one? Clues: a link, a deadline and pressure to pay now. Both texts are fictional examples made for awareness. Comment 1 or 2, then subscribe for more scam checks. #Shorts #scamalert #textscam #cybersecurity
+## pov1 (first-person phone screen-recording simulation, 18.2 s)
+TikTok: Watch what happens when I tap this link 👀 (dramatization, everything in this video is fictional). Never tap the link, open the real site yourself, never share a code. Would you have tapped? 👇
+#scamalert #staysafe #cybersecurity #learnontiktok #phonescam
+YouTube title: I Tapped the Link in a "Toll" Text (Dramatization): What Happens Next
+YouTube description: A dramatization of what can happen after tapping a link in a fake toll text: a look-alike payment page asks for your card, then a one-time code, and the money is gone. Everything shown is fictional. What to do instead: don't tap the link, open the official website or app yourself, and never share a verification code. Subscribe for more scam checks. #Shorts #scamalert #textscam #cybersecurity

@@ -20,3 +20,9 @@ insouts (silent list, 12.8 s, posted 2027-01-01): 297 views, 3 likes, 0 cmt/shar
 thread1 (15 s text thread, sound at frame 0, voice 1.18x): 333 -> 365 views seen in the recording, still rising; best of the recent batch, below the 450 bar; analytics not shown.
 Profile: 12 followers, 345 likes (+13 since 332), one account reposted a video.
 Pattern: retention as % of length stays ~22-27% for every video whether 13 s or 23 s, voice or silent -> shortening does not raise the percentage; a list that shows the answer instantly gives no reason to keep watching; the text thread with a conflict did better. Next: narrative/curiosity-gap videos (thread2: 'one of these texts is a scam', answer at the end).
+
+## thread2 result + bonus-views correction (owner recording, 2027-01-02)
+thread2 (quiz, 16.5 s, posted 2027-01-02 2:51 PM): 302 views, 3 likes, 0 cmt/share/save, play time 24m27s, avg watch 4.5 s (27%), full watch 4.59%, 0 followers, For You 99.7%. Retention curve: 63% still watching at 0:01 (37% gone in the first second).
+TikTok notice: "Your post got around 171 extra views for being helpful" on thread1 -> of its 365 views ~171 were bonus, ~194 organic. thread1 is NOT better than the rest; earlier "best recent" claim withdrawn. TikTok helpful-post tips card: show real experiences with clear visuals; add at least 2 photos or a video longer than 20 s; add useful details.
+Profile: 12 followers, 348 likes. Every format since ep1 (voice/silent, 13-23 s, cartoon/UI, list/quiz/story) ends at ~300 views, 22-27% retention, ~0 followers.
+Next test: pov1 (first-person bright phone screen-recording simulation, 18 s, labelled dramatization).
