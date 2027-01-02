@@ -251,3 +251,8 @@ TikTok: 2027 scam ins & outs 🚫✅ OUT: tapping text links. IN: opening the re
 #2027 #scamalert #insandouts #staysafe #cybersecurity
 YouTube title: 2027 Scam Ins & Outs: 5 Habits to Drop (and Replace)
 YouTube description: Five scam-safety habits to leave behind in 2027 and what to do instead: don't tap text links (open the real app), don't act in panic (pause 10 seconds), never share codes, stop reusing one password (use a password manager and 2-step verification), and check the company before a too-good-to-be-true deal. General tips. Save this and send it to someone who needs it. #Shorts #scamalert #cybersecurity #2027
+## thread2 (One of these texts is a scam, 16.5 s) - narrative/curiosity-gap test
+TikTok: One of these two texts is a scam. Which one? 🤔 Pick before the timer hits zero... Answer in the video. Comment 1 or 2 👇 (Fictional example for awareness.)
+#scamalert #spotthescam #staysafe #cybersecurity #learnontiktok
+YouTube title: Which Text Is the Scam? Spot It in 10 Seconds
+YouTube description: Two text messages, one scam. Can you tell which one? Clues: a link, a deadline and pressure to pay now. Both texts are fictional examples made for awareness. Comment 1 or 2, then subscribe for more scam checks. #Shorts #scamalert #textscam #cybersecurity

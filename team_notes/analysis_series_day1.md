@@ -14,3 +14,9 @@ Test: duck4 uses HOOKTEXT (no title card; "$400 A DAY? / EASY JOB?" huge, visibl
 
 ## ep4 result (owner recording, 2027-01-01)
 ep4 (HOOKTEXT, no title card): 263 views, avg watch 4.9 s of 22.3 s, 5.59% full, retention 22%, 0 followers, For You 98.6%, profile 0.7%. Not better than ep1-3 (5.2-5.8 s). Differences of <1 s / ~3 points are within noise at n~280 (skeptic report, team5_skeptic.md). Views flat at ~260-310 for every video: consistent with a fixed cold-start pool. Next test: 13-15 s length, sound at frame 0, new format (thread1: fake text thread + countdown, HOOKSFX, config speed 1.18). Success only if finish >=15%, avg watch >=45% of length, or organic views >=450; otherwise content-independent.
+
+## insouts + thread1 result (owner recording, 2027-01-02)
+insouts (silent list, 12.8 s, posted 2027-01-01): 297 views, 3 likes, 0 cmt/share, 1 save, play time 16m45s, avg watch 3.1 s (24% of length), full watch 2.15%, retention 24%, 0 followers; For You 98.8%, search 0.6%, profile 0.3%. Worst avg watch and completion so far.
+thread1 (15 s text thread, sound at frame 0, voice 1.18x): 333 -> 365 views seen in the recording, still rising; best of the recent batch, below the 450 bar; analytics not shown.
+Profile: 12 followers, 345 likes (+13 since 332), one account reposted a video.
+Pattern: retention as % of length stays ~22-27% for every video whether 13 s or 23 s, voice or silent -> shortening does not raise the percentage; a list that shows the answer instantly gives no reason to keep watching; the text thread with a conflict did better. Next: narrative/curiosity-gap videos (thread2: 'one of these texts is a scam', answer at the end).
